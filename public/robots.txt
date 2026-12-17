@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /api/
+Disallow: /github
+Disallow: /workspace
+Disallow: /project/
+Disallow: /task/
+Disallow: /tasks
+Disallow: /members
+Disallow: /notifications
+Disallow: /user

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>TaskFlow – åbner siden</title>
+  <script>
+    if (/^\/(?:login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)$/.test(location.pathname)) {
+      location.replace('/?__tf_route=' + encodeURIComponent(location.pathname + location.search) + location.hash)
+    }
+  </script>
+</head>
+<body style="background:#181818;color:#ddd;font-family:system-ui;padding:2rem">
+  <h1>TaskFlow</h1>
+  <p>Siden kunne ikke findes, eller JavaScript er slået fra.</p>
+  <a style="color:#b7aaff" href="/">Til forsiden</a>
+</body>
+</html>

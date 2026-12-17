@@ -1,0 +1,5 @@
+project_id = "taskflow"
+
+[functions.github-api]
+verify_jwt = false
+entrypoint = "./functions/github-api/index.js"

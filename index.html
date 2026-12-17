@@ -1,0 +1,557 @@
+     <!DOCTYPE html>
+    <html lang="da">
+    <head>
+        <script>
+            (() => {
+                const route = new URLSearchParams(location.search).get('__tf_route')
+                if (location.pathname !== '/' || !route || !route.startsWith('/') || route.startsWith('//')) return
+                try {
+                    const target = new URL(route, location.origin)
+                    if (target.origin !== location.origin) return
+                    if (!/^\/(?:login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)?$/.test(target.pathname)) return
+                    history.replaceState(null, '', target.pathname + target.search + location.hash)
+                } catch {}
+            })()
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TaskFlow – Projektstyring for udviklere</title>
+        <meta name="description" content="Organisér projekter, opgaver og teams med GitHub-integreret projektstyring.">
+        <meta name="theme-color" content="#111820">
+        <link rel="icon" type="image/png" href="/taskflow-icon.png" />
+        <link rel="stylesheet" href="/style.css" />
+        <link rel="stylesheet" href="/product.css" />
+    </head>
+    <body>
+        <header id="window-bar" hidden>
+            <div class="window-brand">
+                <strong>TaskFlow</strong>
+                <span class="window-menu">Projektstyring</span>
+            </div>
+
+            <span class="window-title">Workspace</span>
+
+            <span class="window-version">v2.0.1</span>
+        </header>
+        
+        <div id="root">
+        <div id="public-site">
+            <header class="public-nav">
+                <a class="public-brand" href="/" aria-label="TaskFlow forside"><span class="tf-logo" aria-hidden="true"><i></i><i></i><i></i></span>TaskFlow</a>
+                <nav aria-label="Hovedmenu"><a href="#funktioner">Funktioner</a><a href="#workflow">Sådan virker det</a></nav>
+                <div class="public-actions"><a href="/login">Log ind</a><a href="/register" class="public-primary">Kom i gang <span aria-hidden="true">→</span></a></div>
+            </header>
+            <div class="public-body">
+                <section class="public-hero">
+                    <div class="public-hero-copy">
+                        <p class="public-tag">Projektstyring for udviklere</p>
+                        <h1>Fra idé til <span>færdigt projekt.</span></h1>
+                        <p>Ét sted til dit team, dine opgaver og dit GitHub-repository. Hold fokus på det arbejde, der faktisk skal gøres.</p>
+                        <div class="public-actions"><a href="/register" class="public-primary">Opret konto <span aria-hidden="true">→</span></a><a href="#workflow" class="public-secondary">Se hvordan</a></div>
+                        <p class="public-small">Log ind med din GitHub-konto. Vælg selv, hvilke repositories du forbinder.</p>
+                    </div>
+                    <div class="public-preview" aria-label="Eksempel på et TaskFlow-workspace">
+                        <div class="preview-top"><span><span class="preview-dot"></span> TaskFlow</span><span>Eksempel på workspace</span></div>
+                        <div class="preview-content">
+                            <div class="preview-sidebar"><strong>Studio</strong><span>Oversigt</span><span class="preview-active">Opgaver</span><span>Projekter</span><span>Kalender</span><span>GitHub</span><span>Medlemmer</span><div class="preview-account"><span class="preview-avatar">TF</span><span>Mit team</span></div></div>
+                            <div class="preview-main"><div class="preview-page-top"><div><small>Studio / Webapp</small><h2>Projektoversigt</h2></div><span class="preview-mark">+ Ny opgave</span></div>
+                                <div class="preview-stats"><div><small>Opgaver</small><strong>6</strong></div><div><small>I gang</small><strong>2</strong></div><div><small>Færdige</small><strong>2</strong></div></div>
+                                <div class="preview-board">
+                                    <div><h3><span></span> To do <small>2</small></h3><article><small class="preview-low">Planlægning</small><strong>Planlæg release</strong><p>Webapp</p></article><article><small class="preview-high">Høj</small><strong>Test login</strong><p>Webapp</p></article></div>
+                                    <div><h3><span class="preview-progress-dot"></span> I gang <small>2</small></h3><article><small class="preview-med">Mellem</small><strong>GitHub-integration</strong><p>Backend</p></article><article><small class="preview-low">Lav</small><strong>Mobilvisning</strong><p>Design</p></article></div>
+                                    <div><h3><span class="preview-done-dot"></span> Færdige <small>2</small></h3><article><small class="preview-low">Færdig</small><strong>Opret workspace</strong><p>Backend</p></article><article><small class="preview-low">Færdig</small><strong>Projektstruktur</strong><p>Design</p></article></div>
+                                </div>
+                                <div class="preview-repo"><div><span class="preview-repo-icon">↳</span> <strong>studio/webapp</strong><p>GitHub · Workspace-repository</p></div><span>main</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="funktioner" class="public-features">
+                    <div class="public-section-intro"><h2>Alt det, dit udviklingsteam har brug for.</h2><p>Projektstyring, uden at være et ekstra sted at vedligeholde din kode.</p></div>
+                    <div class="public-feature-grid">
+                        <article><span class="public-feature-icon">▦</span><h3>Workspaces</h3><p>Adskil projekter, teams og repository-koblinger. Skift mellem dine arbejdsområder uden at miste overblikket.</p></article>
+                        <article><span class="public-feature-icon">✓</span><h3>Opgaver</h3><p>Prioritér, tildel, kommentér og følg status på opgaver og underopgaver i din Kanban-tavle.</p></article>
+                        <article><span class="public-feature-icon">↳</span><h3>GitHub</h3><p>Opret eller importér et repository. Se commits og pull requests, og synkronisér dine GitHub Issues.</p></article>
+                        <article><span class="public-feature-icon">▣</span><h3>Kalender</h3><p>Se kommende deadlines og planlæg arbejdet ud fra opgavernes faktiske status.</p></article>
+                    </div>
+                </section>
+                <section id="workflow" class="public-workflow">
+                    <div><h2>Kom videre med dit næste projekt.</h2><p>TaskFlow organiserer arbejdet. GitHub og din egen kodeeditor står stadig for koden.</p></div>
+                    <ol><li><strong>Forbind din konto</strong><p>Log ind med GitHub og vælg, hvilke repositories appen må se.</p></li><li><strong>Opret et workspace</strong><p>Invitér dit team, opret projekter og tilknyt et repository.</p></li><li><strong>Følg arbejdet</strong><p>Fordel opgaver, kommentér, markér deadlines og følg fremdriften.</p></li></ol>
+                </section>
+                <section class="public-cta"><div><h2>Dit næste projekt starter her.</h2><p>Opret dit TaskFlow-workspace.</p></div><a href="/register" class="public-primary">Kom i gang →</a></section>
+            </div>
+            <footer class="public-footer"><div><a class="public-brand" href="/">TaskFlow</a><p>Projektstyring for udviklere.</p></div><div><a href="#funktioner">Funktioner</a><a href="/privacy">Data og privatliv</a><a href="/login">Log ind</a></div><span>Ricko Development</span></footer>
+        </div>
+        <section id="privacy-page" class="public-privacy" hidden>
+            <a href="/" class="public-brand">← TaskFlow</a><h1>Data og privatliv</h1>
+            <p>TaskFlow gemmer dine konto- og projektoplysninger i Supabase. GitHub-forbindelsen viser profiloplysninger og repositories, som du giver adgang til. Når du forbinder GitHub App, gemmes den midlertidige adgangstoken krypteret i Supabase og ikke i brugerfladen.</p>
+            <h2>Workspaces og adgang</h2><p>Medlemmer af et workspace kan tilgå dets projekter, opgaver, kommentarer og aktivitet. Invitationer behandles inde i TaskFlow. Adgang til private GitHub-repositories kræver også relevante tilladelser på GitHub.</p>
+            <h2>Dine data</h2><p>Du kan eksportere de egne registreringer, som du stadig har adgang til, på din profil. Du kan afbryde GitHub App-forbindelsen og tilbagekalde appens autorisation i GitHub-indstillingerne. Ved spørgsmål om konto eller sletning kan du kontakte <a href="mailto:kontakt@rickodevelopment.dk">kontakt@rickodevelopment.dk</a>.</p>
+            <a href="/login" class="public-primary">Log ind</a>
+        </section>
+        <section id="login-section" style="display: none;">
+            <a href="/" class="auth-home">← TaskFlow</a><h2>Log ind på TaskFlow</h2>
+            <input type="email" id="email" placeholder="E-mail" autocomplete="email" aria-label="E-mail" />
+            <input type="password" id="password" placeholder="Adgangskode" autocomplete="current-password" aria-label="Adgangskode" />
+            <button id="login-button">Log ind</button>
+            <div class="auth-divider"><span>eller</span></div>
+            <button id="github-login-button" class="github-auth-button">Fortsæt med GitHub</button>
+            <p>Har du ikke en konto? <a href="#" id="show-register">Opret konto</a></p>
+        </section>
+        <section id="register-section" style="display: none;">
+            <a href="/" class="auth-home">← TaskFlow</a><h2>Opret en konto</h2>
+            <p class="github-register-info">Brug din GitHub-konto til at oprette TaskFlow og få dine repositories på dashboardet.</p>
+            <button id="register-button" class="github-auth-button">Opret med GitHub</button>
+            <p>Har du allerede en konto? <a href="#" id="show-login">Log ind</a></p>
+        </section>
+        <div id="app-section" style="display: none;">
+        <aside>
+            <div class="sidebar-brand">
+                <h1>TaskFlow</h1><button id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-content">Menu <span aria-hidden="true">☰</span></button>
+            </div>
+
+            <div id="sidebar-content">
+            <div class="workspace-switcher">
+                <label for="workspace-switch">Aktivt workspace</label>
+                <select id="workspace-switch" aria-label="Vælg workspace"><option value="">Base dashboard</option></select>
+                <button id="base-dashboard-button" type="button">← Base dashboard</button>
+            </div>
+            <div class="sidebar-label" id="workspace-navigation-label">Oversigt</div>
+            <nav class="sidebar-nav">
+                <a href="/" data-route="/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/workspace" data-route="/workspace">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 5h7l3 3h8v13H3z"/>
+                    </svg>
+                    <span>Workspaces</span>
+                </a>
+
+                <a href="/projects" data-route="/projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l3 3h8v13H3z"/></svg><span>Projekter</span></a>
+                <a href="/tasks" data-route="/tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Mine opgaver</span></a>
+                <a href="/calendar" data-route="/calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"/></svg><span>Kalender</span><span class="nav-badge deadline-badge" id="calendar-badge" hidden></span></a>
+                <a href="/github" data-route="/github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 3v6m0 0 6-6M12 9h6V3"/></svg><span>GitHub</span></a>
+                <a href="/activity" data-route="/activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Aktivitet</span></a>
+                <a href="/members" data-route="/members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-3a5 5 0 0 1 10 0v3 M9 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M17 5a4 4 0 0 1 0 8 M17 15a5 5 0 0 1 4 6"/></svg><span>Medlemmer</span></a>
+            </nav>
+            <div class="sidebar-label">Konto</div>
+            <nav class="sidebar-nav account-nav">
+                <a href="/notifications" data-route="/notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3z M9 21h6"/></svg><span>Notifikationer</span><span class="nav-badge" id="notification-badge" hidden></span></a>
+                <a href="/invitations" data-route="/invitations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span>Invitationer</span><span class="nav-badge" id="invitation-badge" hidden></span></a>
+                <a href="/user" data-route="/user">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                    </svg>
+                    <span>Min profil</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-label">Dine workspaces</div>
+            <div id="explorer-workspaces" class="explorer-tree"></div><div id="explorer-projects" class="explorer-tree"></div>
+            <div class="sidebar-label">Opret</div>
+            <div class="sidebar-actions">
+                <button id="add-project-button">+ Nyt projekt</button>
+                <button id="add-task-button">+ Ny opgave</button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="/user" data-route="/user" class="sidebar-account"><span class="sidebar-avatar" id="sidebar-avatar" aria-hidden="true">TF</span><span class="sidebar-account-text"><strong id="sidebar-name">Min profil</strong><small id="sidebar-handle"></small></span></a>
+                <button id="logout-button">Log ud <span aria-hidden="true">↗</span></button>
+            </div>
+            </div>
+        </aside>
+        <div id="editor-area">
+            <div id="editor-chrome">
+                <nav id="open-tabs" aria-label="Åbne faner"></nav>
+                <div id="address-bar">
+                    <button id="nav-back" aria-label="Tilbage">←</button>
+                    <button id="nav-forward" aria-label="Frem">→</button>
+                    <button id="nav-up" aria-label="Op">↑</button>
+                    <output id="breadcrumbs" aria-label="Aktuel placering"></output>
+                </div>
+            </div>
+            <main id="detail-page" hidden></main>
+            <main id="empty-page" hidden><h1>TaskFlow</h1><p>Vælg en side i menuen.</p></main>
+        <main id="dashboard" class="animated-gradient">
+            
+            
+            <header>
+                <div>
+                    <h1 id="dashboard-greeting">Velkommen</h1>
+                    <p id="dashboard-date"></p>
+                    <p id="dashboard-scope-text" hidden></p>
+                </div><button id="dashboard-sync">Opdater oversigt</button>
+            </header>
+            <section id="workspace-dashboard" class="scope-dashboard" hidden>
+                <div><h2 id="workspace-dashboard-name"></h2><p id="workspace-dashboard-description"></p></div>
+                <div class="ghapp-actions"><button id="workspace-dashboard-details">Workspace-detaljer →</button><a href="/github" data-route="/github">Fælles GitHub-repository →</a></div>
+            </section>
+            <div class="dashboard-next">
+                <a href="/calendar" data-route="/calendar" class="overview-link"><div><strong>Deadlines</strong><p id="dashboard-deadlines">Ingen aktuelle deadlines</p></div><span aria-hidden="true">→</span></a>
+                <a href="/invitations" data-route="/invitations" class="overview-link"><div><strong>Kontoinvitationer</strong><p id="dashboard-invitations">Ingen afventende invitationer</p></div><span aria-hidden="true">→</span></a>
+            </div>
+            <div class="github-panel-heading taskflow-heading">
+                <h2>TaskFlow-overblik</h2>
+                <a href="/tasks" data-route="/tasks">Se opgaver →</a>
+            </div>
+            <section id="dashboard-stats" class="stats-grid">
+                <article class="stat-card">
+                    <p>Aktive projekter</p>
+                    <h2 id="project-count">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Opgaver i alt</p>
+                    <h2 id="task-count">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Afsluttede opgaver</p>
+                    <h2 id="completed-count">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Gennemførelsesprocent</p>
+                    <h2 id="completion-rate">0%</h2>
+
+                    <div class="completion-track">
+                        <div id="completion-bar"></div>
+                    </div>
+                </article>
+            </section>
+            <section id="github-dashboard" class="github-dashboard">
+                <div class="github-heading" id="github-dashboard-heading">
+                    <div class="github-account" id="github-dashboard-account"></div>
+                    <button id="github-refresh-button">Opdater</button>
+                </div>
+                <p id="github-dashboard-status" role="status"></p>
+                <div id="github-stats" class="github-stats" hidden></div>
+                <div class="github-panel" id="github-recent-panel" hidden>
+                    <div class="github-panel-heading">
+                        <h2 id="github-recent-heading">Senest opdaterede repositories</h2>
+                        <a href="/github" data-route="/github">Se alle →</a>
+                    </div>
+                    <div id="github-recent-list" class="github-repo-list"></div>
+                </div>
+            </section>
+            <section class="tf2-panel tf2-dashboard-tasks" id="dashboard-my-tasks"><div class="panel-title"><h2>Mine kommende opgaver</h2><a href="/tasks" data-route="/tasks">Se alle opgaver →</a></div><div id="dashboard-assigned-list"></div></section>
+            <section id="project-form-section" style="display: none;">
+                <h2>Opret nyt projekt</h2>
+
+                <form id="project-form">
+                    <label for="project-name">Projektnavn</label>
+                    <input
+                        type="text"
+                        id="project-name"
+                        placeholder="Skriv projektnavn"
+                        required
+                    />
+
+                    <label for="project-description">Beskrivelse</label>
+                    <textarea
+                        id="project-description"
+                        placeholder="Beskriv projektet"
+                    ></textarea>
+
+                    <label for="project-due-date">Projektdeadline</label>
+                    <input type="date" id="project-due-date" />
+                    <label for="project-workspace">Workspace</label>
+
+                    <select id="project-workspace" required>
+                        <option value="">Vælg workspace</option>
+                    </select>
+
+                    <button type="submit" id="save-project-button">Gem projekt</button>
+                    <button type="button" id="cancel-project-button">Annuller</button>
+                </form>
+            </section>
+            <section id="task-form-section" style="display: none;">
+                <h2>Opret ny opgave</h2>
+
+                <form id="task-form">
+                    <label for="task-title">Opgavens titel</label>
+                    <input type="text" id="task-title" placeholder="Skriv opgavens titel" required />
+
+                    <label for="task-description">Beskrivelse</label>
+                    <textarea id="task-description" placeholder="Beskriv opgaven"></textarea>
+
+                    <label for="task-project">Projekt</label>
+                    <select id="task-project" required>
+                        <option value="">Vælg projekt</option>
+                    </select>
+
+                    <label for="task-priority">Prioritet</label>
+                    <select id="task-priority">
+                        <option value="low">Lav</option>
+                        <option value="medium" selected>Mellem</option>
+                        <option value="high">Høj</option>
+                    </select>
+
+                    <label for="task-due-date">Deadline</label>
+                    <input type="date" id="task-due-date" />
+
+                    <label for="task-status">Status</label>
+                    <select id="task-status">
+                        <option value="todo">To do</option>
+                        <option value="in_progress">I gang</option>
+                        <option value="done">Færdig</option>
+                    </select>
+
+                    <button type="submit" id="save-task-button">Gem opgave</button>
+                    <button type="button" id="cancel-task-button">Annuller</button>
+                </form>
+            </section>
+            <div id="task-home"></div>
+            <section id="task-filters">
+                <h2>Find opgaver</h2>
+
+                <input
+                    type="search"
+                    id="task-search"
+                    placeholder="Søg efter en opgave..."
+                />
+
+                <select id="filter-status">
+                    <option value="all">Alle statusser</option>
+                    <option value="todo">To do</option>
+                    <option value="in_progress">I gang</option>
+                    <option value="done">Færdige</option>
+                </select>
+
+                <select id="filter-priority">
+                    <option value="all">Alle prioriteter</option>
+                    <option value="low">Lav</option>
+                    <option value="medium">Mellem</option>
+                    <option value="high">Høj</option>
+                </select>
+            </section>
+            <div id="project-home"></div>
+            <section id="mine-projekter" class="project-section">
+                <div class="section-heading">
+                    <div>
+                        
+                        <h2>Mine projekter</h2>
+                    </div>
+                    
+                </div>
+
+                <article class="project-panel">
+                    <ul id="project-list"></ul>
+                </article>
+            </section>
+
+            <section class="board-section">
+                <div class="section-heading">
+                    <div>
+                        
+                        <h2>Mine opgaver</h2>
+                    </div>
+                    
+                </div>
+
+                <div class="task-board">
+                    <article id="mine-opgaver" class="task-column task-column-todo">
+                        <div class="task-column-heading">
+                            <h3>To do <span class="column-count" id="todo-count">0</span></h3>
+                            <span class="column-indicator"></span>
+                        </div>
+                        <ul id="task-list"></ul>
+                    </article>
+
+                    <article id="opgaver-i-gang" class="task-column task-column-progress">
+                        <div class="task-column-heading">
+                            <h3>I gang <span class="column-count" id="progress-count">0</span></h3>
+                            <span class="column-indicator"></span>
+                        </div>
+                        <ul id="in-progress-task-list"></ul>
+                    </article>
+
+                    <article id="afsluttede-opgaver" class="task-column task-column-done">
+                        <div class="task-column-heading">
+                            <h3>Færdige <span class="column-count" id="done-count">0</span></h3>
+                            <span class="column-indicator"></span>
+                        </div>
+                        <ul id="completed-task-list"></ul>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <main id="workspace-page" style="display: none;">
+            
+            
+            <header>
+                <div>
+                    <h1>Workspaces</h1>
+                    <p id="workspace-page-description">Administrer dine arbejdsområder og projekter.</p>
+                </div>
+                <button id="add-workspace-button">+ Nyt workspace</button>
+            </header>
+
+            <section id="workspace-form-section" style="display: none;">
+                <h2 id="workspace-form-title">Opret workspace</h2>
+
+                <form id="workspace-form">
+                    <label for="workspace-name">Workspace-navn</label>
+                    <input type="text" id="workspace-name" required>
+
+                    <label for="workspace-description">Beskrivelse</label>
+                    <textarea id="workspace-description"></textarea>
+
+                    <div id="workspace-github-options">
+                        <label for="workspace-github-mode">GitHub-repository</label>
+                        <select id="workspace-github-mode">
+                            <option value="none">Uden repository</option>
+                            <option value="create">Opret nyt repository</option>
+                            <option value="import">Importér eksisterende repository</option>
+                        </select>
+                        <div id="workspace-github-create" hidden>
+                            <label for="workspace-repo-name">Repository-navn</label>
+                            <input id="workspace-repo-name" placeholder="mit-projekt">
+                            <label for="workspace-repo-visibility">Synlighed</label>
+                            <select id="workspace-repo-visibility"><option value="private">Privat</option><option value="public">Offentligt</option></select>
+                        </div>
+                        <div id="workspace-github-import" hidden>
+                            <label for="workspace-repo-select">Repository</label>
+                            <select id="workspace-repo-select"><option value="">Vælg repository</option></select>
+                        </div>
+                        <p id="workspace-github-note" role="status"></p>
+                    </div>
+                    <button type="submit" id="save-workspace-button">Opret workspace</button>
+                    <button type="button" id="cancel-workspace-button">Annuller</button>
+                </form>
+            </section>
+
+            <section class="workspace-section">
+                <div class="section-heading">
+                    <div>
+                        
+                        <h2>Mine arbejdsområder</h2>
+                    </div>
+                </div>
+
+                <div id="workspace-list"></div>
+
+                <section id="workspace-details" hidden>
+                    <header>
+                        <div>
+                            <h2 id="active-workspace-name"></h2>
+                            <p id="active-workspace-description"></p>
+                        </div>
+
+                        <button id="close-workspace-button">Luk workspace</button>
+                    </header>
+
+                    <h3>Projekter i dette workspace</h3>
+
+                    <div id="workspace-project-list"></div>
+                </section>
+            </section>
+        </main>
+
+        <main id="github-app-page" style="display: none;">
+            <header><div><h1>GitHub</h1><p id="repositories-scope-text">Dine repositories og workspace-integration.</p></div></header>
+            <div id="github-app-content" class="ghapp-content"></div>
+            <section id="repositories-page" class="tf2-panel">
+                <div class="panel-title"><h2 id="personal-repos-title">Mine offentlige repositories</h2><button id="repository-refresh-button">Opdater</button></div>
+                <div class="github-toolbar"><input type="search" id="repository-search" placeholder="Søg repositories..." aria-label="Søg repositories"><button id="repo-link-workspace" hidden>Tilknyt repository</button></div>
+                <p id="repository-status" role="status"></p><div id="repository-list" class="github-repo-list"></div>
+            </section>
+        </main>
+        <main id="activity-page" style="display: none;">
+            <header><div><h1>Aktivitet</h1><p>Seneste ændringer på opgaver i din valgte visning.</p></div><button id="activity-refresh">Opdater</button></header>
+            <section id="activity-list" class="tf2-panel"></section>
+        </main>
+        <main id="notifications-page" style="display: none;">
+            <header><div><h1>Notifikationer</h1><p id="notification-summary">Dine opgavenotifikationer på tværs af workspaces.</p></div><div class="ghapp-actions"><button id="notification-refresh">Opdater</button><button id="notification-read-all">Markér alle læst</button></div></header>
+            <section id="notification-list" class="tf2-panel"></section>
+        </main>
+        <main id="projects-page" style="display: none;">
+            <header><div><h1>Projekter</h1><p>Administrer dine projekter på tværs af workspaces.</p></div><button class="primary-button" id="page-new-project">+ Nyt projekt</button></header>
+            <div id="projects-view"></div>
+        </main>
+        <main id="tasks-page" style="display: none;">
+            <header><div><h1>Mine opgaver</h1><p>Find opgaver, prioritér og flyt dem mellem statusser.</p></div><button class="primary-button" id="page-new-task">+ Ny opgave</button></header>
+            <label class="filter-toggle"><input type="checkbox" id="assigned-only" checked> Kun mine tildelte opgaver</label>
+            <div id="tasks-view"></div>
+        </main>
+        <main id="calendar-page" style="display: none;">
+            <header><div><h1>Kalender</h1><p>Deadlines for opgaver i dine tilgængelige projekter.</p></div><button class="primary-button" id="calendar-today">I dag</button></header>
+            <div class="calendar-summary" id="calendar-summary"></div>
+            <div class="calendar-layout">
+                <section class="calendar-panel">
+                    <div class="calendar-toolbar"><h2 id="calendar-month"></h2><div><button id="calendar-prev" aria-label="Forrige måned">‹</button><button id="calendar-next" aria-label="Næste måned">›</button></div></div>
+                    <div class="calendar-weekdays" aria-hidden="true"><span>Man</span><span>Tir</span><span>Ons</span><span>Tor</span><span>Fre</span><span>Lør</span><span>Søn</span></div>
+                    <div id="calendar-grid" class="calendar-grid" aria-label="Månedskalender"></div>
+                    <div class="calendar-legend"><span><i class="legend-dot due"></i> Åben deadline</span><span><i class="legend-dot late"></i> Overskredet</span><span><i class="legend-dot complete"></i> Færdig</span></div>
+                </section>
+                <section class="agenda-panel"><h2 id="calendar-selected"></h2><div id="calendar-list" class="agenda-list"></div><h2 class="agenda-heading">Kommende deadlines</h2><div id="calendar-upcoming" class="agenda-list"></div></section>
+            </div>
+        </main>
+        <main id="members-page" style="display: none;">
+            <header><div><h1>Medlemmer</h1><p>Se hvem du arbejder sammen med, og invitér nye medlemmer.</p></div></header>
+            <div class="team-layout"><section class="content-panel">
+                <h2>Invitér til workspace</h2>
+                <form id="invite-form"><label for="team-workspace">Workspace</label><select id="team-workspace" required></select><label for="invite-email">Brugerens e-mail</label><input id="invite-email" type="email" placeholder="navn@eksempel.dk" required><button class="primary-button">Send invitation</button></form>
+                <p class="panel-note">Modtageren skal have en TaskFlow-konto. Invitationen vises i appen.</p>
+            </section><section class="content-panel"><div class="panel-title"><h2>Medlemmer</h2><span id="member-count"></span></div><div id="member-list" class="member-list"></div></section></div>
+        </main>
+        <main id="invitations-page" style="display: none;">
+            <header><div><h1>Invitationer</h1><p>Invitationer til din TaskFlow-konto på tværs af workspaces.</p></div><button id="invitations-refresh">Opdater</button></header>
+            <section class="content-panel invitations-panel"><div class="panel-title"><h2>Afventende</h2><span id="invitation-count">0 invitationer</span></div><div id="invitation-list"></div></section>
+        </main>
+        <main id="user-page" style="display: none;">
+            <header><div><h1>Min profil</h1><p>Din GitHub-konto og TaskFlow-forbindelse.</p></div></header>
+            <div class="profile-layout">
+                <section class="profile-identity content-panel">
+                    <div id="github-profile-account" class="github-account"></div>
+                    <div id="profile-link-area"></div>
+                    <dl class="profile-details">
+                        <div><dt>Navn</dt><dd id="profile-full-name">–</dd></div>
+                        <div><dt>GitHub-brugernavn</dt><dd id="profile-username">–</dd></div>
+                        <div><dt>Kontomail</dt><dd id="profile-email">–</dd></div>
+                        <div><dt>GitHub-bio</dt><dd id="profile-bio">–</dd></div>
+                    </dl>
+                </section>
+                <section class="content-panel profile-github">
+                    <div class="panel-title"><h2>GitHub-forbindelse</h2><span id="profile-connection-status" class="connection-label">Ikke forbundet</span></div>
+                    <p id="github-profile-status" role="status"></p>
+                    <div class="github-profile-actions">
+                        <button id="github-link-button" class="primary-button">Forbind GitHub</button>
+                        <button id="github-relink-button" hidden>Skift GitHub-konto</button>
+                        <button id="github-profile-refresh" hidden>Opdater GitHub</button>
+                    </div>
+                    <p id="profile-sync-status" class="panel-note"></p>
+                    <div class="profile-github-stats" id="profile-github-stats" hidden></div>
+                </section>
+                <section class="tf2-panel account-settings"><h2>Konto og data</h2><p>Eksportér en kopi af dine egne registreringer, som du har adgang til.</p><button id="export-account-button">Eksportér mine data</button><div><a href="/privacy" target="_blank" rel="noopener">Data og privatliv ↗</a></div></section>
+            </div>
+        </main>
+        </div>
+        </div>
+        </div>
+        <script type="module" src="/script.js"></script>
+        <dialog id="assign-dialog"><form method="dialog"><h2>Tildel opgave</h2><select id="assignee"></select><button value="cancel">Annuller</button><button value="save">Gem</button></form></dialog>
+        <div id="toast-container" aria-live="polite"></div>
+        <dialog id="confirm-dialog">
+            <h2 id="confirm-title">Bekræft handling</h2>
+            <p id="confirm-message"></p>
+
+            <form method="dialog" class="dialog-actions">
+                <button value="cancel" autofocus>Annuller</button>
+                <button value="confirm" class="danger-button">
+                    Bekræft
+                </button>
+            </form>
+        </dialog>
+    </body>
+    </html>
