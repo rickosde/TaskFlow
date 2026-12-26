@@ -12,12 +12,18 @@ test('Pages fallback preserves workspace path, query and fragment', () => {
     runInNewContext(scriptFrom('public/404.html'), {location,encodeURIComponent})
     assert.equal(redirected.pathname,'/')
     assert.equal(redirected.hash,'#detail')
-    runInNewContext(scriptFrom('index.html'),{location:redirected,URL,URLSearchParams,history:{replaceState(_a,_b,url){restored=url}}})
+    let appLocation
+    redirected.replace = url => { appLocation = new URL(url,home) }
+    runInNewContext(scriptFrom('public/portfolio.html'),{location:redirected,URLSearchParams})
+    assert.equal(appLocation.pathname,'/taskflow/')
+    runInNewContext(scriptFrom('index.html'),{location:appLocation,URL,URLSearchParams,history:{replaceState(_a,_b,url){restored=url}}})
     assert.equal(restored,'/workspace/abcd?workspace=abcd#detail')
 })
 test('untrusted redirect and missing assets do not redirect', () => {
     let calls=0
-    runInNewContext(scriptFrom('index.html'),{location:new URL(home+'/?__tf_route='+encodeURIComponent('/\\evil.example')),URL,URLSearchParams,history:{replaceState(){calls++}}})
+    const redirects=[]
+    runInNewContext(scriptFrom('index.html'),{location:new URL(home+'/taskflow/?__tf_route='+encodeURIComponent('/\\evil.example')),URL,URLSearchParams,history:{replaceState(_a,_b,url){redirects.push(url)}}})
+    assert.deepEqual(redirects,['/taskflow?__tf_route=%2F%5Cevil.example'])
     const location=new URL(home+'/assets/missing.js')
     location.replace=()=>calls++
     runInNewContext(scriptFrom('public/404.html'),{location,encodeURIComponent})
@@ -32,3 +38,18 @@ test('build targets custom domain and API URL rather than VPS', () => {
     assert.match(sql,/enable row level security/)
     assert.match(read('supabase/config.toml'),/verify_jwt = false/)
 })
+
+test('portfolio stays on the root and links both projects; OAuth callbacks go to TaskFlow', () => {
+    const location = new URL(home + '/')
+    let target
+    location.replace = url => {target = new URL(url, home)}
+    runInNewContext(scriptFrom('public/portfolio.html'), {location, URLSearchParams})
+    assert.equal(target,undefined)
+    assert.match(read('public/portfolio.html'), /href="\/ricko-ui\/"/)
+    assert.match(read('public/portfolio.html'), /href="\/taskflow"/)
+    location.search = '?code=mock-code'
+    runInNewContext(scriptFrom('public/portfolio.html'), {location, URLSearchParams})
+    assert.equal(target.pathname,'/taskflow/')
+    assert.equal(target.search,'?code=mock-code')
+})
+

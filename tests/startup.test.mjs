@@ -56,8 +56,8 @@ function compile(suffix) {
     return 'data:text/javascript;base64,'+Buffer.from(source.replace(/^import\s+\{([^}]+)\}\s+from\s+['"][^'"]+['"]/gm,(_m,names)=>'const {'+names+'}=globalThis.__startup')+'\n// '+suffix).toString('base64')
 }
 const settle=()=>new Promise(resolve=>realSetTimeout(resolve,25))
-test('signed-out root displays public landing instead of workspace data', async()=>{
-    const {get}=setup('/',false)
+test('signed-out TaskFlow route displays public landing instead of workspace data', async()=>{
+    const {get}=setup('/taskflow',false)
     await import(compile('public'))
     await settle()
     assert.equal(get('public-site').hidden,false)
@@ -65,7 +65,7 @@ test('signed-out root displays public landing instead of workspace data', async(
     assert.equal(get('login-section').style.display,'none')
 })
 test('restored workspace session shows scoped dashboard and filters data', async()=>{
-    const {get,board}=setup('/?workspace=one',true)
+    const {get,board}=setup('/taskflow?workspace=one',true)
     await import(compile('private'))
     await settle()
     assert.equal(get('public-site').hidden,true)
@@ -75,3 +75,4 @@ test('restored workspace session shows scoped dashboard and filters data', async
     assert.equal(get('task-count').textContent,1)
     assert.equal(board.hidden,true)
 })
+
