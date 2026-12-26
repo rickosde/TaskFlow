@@ -16,7 +16,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>TaskFlow – Projektstyring for udviklere</title>
-        <meta name="description" content="Organisér projekter, opgaver og teams med GitHub-integreret projektstyring.">
+        <meta name="description" content="Organiser projekter, opgaver og teams med GitHub-integreret projektstyring.">
         <meta name="theme-color" content="#0c0c0d">
         <link rel="icon" type="image/png" href="/taskflow-icon.png" />
         <link rel="stylesheet" href="/style.css" />
@@ -44,7 +44,7 @@
                 <section class="public-hero">
                     <div class="public-hero-copy">
                         <h1>Projektstyring,<br>bygget til udviklere.</h1>
-                        <p>Saml dit team, dine opgaver og dine GitHub-repositories i ét workspace.</p>
+                        <p>Saml dit team, dine opgaver og dine GitHub-repositories i et workspace.</p>
                         <div class="public-actions"><a href="/register" class="public-primary">Kom i gang <span aria-hidden="true">→</span></a><a href="https://github.com/rickosde/TaskFlow" target="_blank" rel="noopener noreferrer" class="public-secondary">Se på GitHub ↗</a></div>
                     </div>
                     <figure class="product-showcase">
@@ -67,8 +67,8 @@
                                             <div class="preview-table-title"><h3>Mine kommende opgaver</h3><span>4 åbne</span></div>
                                             <div class="preview-table-heading"><span>Opgave</span><span>Projekt</span><span>Status</span><span>Deadline</span></div>
                                             <div class="preview-table-row"><span><i class="preview-status-dot working"></i> Test login</span><span>Webapp</span><span class="preview-status-text">I gang</span><span>18. dec.</span></div>
-                                            <div class="preview-table-row"><span><i class="preview-status-dot working"></i> Integrér GitHub API</span><span>Webapp</span><span class="preview-status-text">I gang</span><span>19. dec.</span></div>
-                                            <div class="preview-table-row"><span><i class="preview-status-dot"></i> Opdatér README</span><span>Dokumentation</span><span class="preview-status-text">To do</span><span>20. dec.</span></div>
+                                            <div class="preview-table-row"><span><i class="preview-status-dot working"></i> Integrer GitHub API</span><span>Webapp</span><span class="preview-status-text">I gang</span><span>19. dec.</span></div>
+                                            <div class="preview-table-row"><span><i class="preview-status-dot"></i> Opdater README</span><span>Dokumentation</span><span class="preview-status-text">To do</span><span>20. dec.</span></div>
                                             <div class="preview-table-row"><span><i class="preview-status-dot"></i> Mobilvisning</span><span>Webapp</span><span class="preview-status-text">To do</span><span>21. dec.</span></div>
                                         </div>
                                         <div class="preview-repo"><div><strong>studio/webapp</strong><p>GitHub-repository</p></div><span class="preview-branch">⑂ main</span></div>
@@ -82,15 +82,15 @@
                 <section id="funktioner" class="public-features">
                     <h2>Dit workspace</h2>
                     <div class="public-feature-grid">
-                        <article><h3>Projekter &amp; opgaver</h3><p>Organisér projekter, fordel opgaver og følg status på din Kanban-tavle.</p></article>
-                        <article><h3>GitHub</h3><p>Importér repositories, se aktivitet, og knyt GitHub Issues til dine opgaver.</p></article>
-                        <article><h3>Teams</h3><p>Invitér medlemmer, samarbejd i workspaces og hold styr på, hvem der gør hvad.</p></article>
+                        <article><h3>Projekter &amp; opgaver</h3><p>Organiser projekter, fordel opgaver og følg status på din Kanban-tavle.</p></article>
+                        <article><h3>GitHub</h3><p>Importer repositories, se aktivitet, og knyt GitHub Issues til dine opgaver.</p></article>
+                        <article><h3>Teams</h3><p>Inviter medlemmer, samarbejd i workspaces og hold styr på, hvem der gør hvad.</p></article>
                         <article><h3>Kalender</h3><p>Få overblik over deadlines på tværs af projekter og opgaver.</p></article>
                     </div>
                 </section>
                 <section id="workflow" class="public-workflow">
                     <div><h2>Kom i gang</h2><p>Du kan fortsætte med din eksisterende GitHub-konto.</p><a class="public-primary" href="/register">Opret konto →</a></div>
-                    <ol><li><strong>Log ind med GitHub</strong></li><li><strong>Opret et workspace og tilknyt et repository</strong></li><li><strong>Invitér dit team og begynd at oprette opgaver</strong></li></ol>
+                    <ol><li><strong>Log ind med GitHub</strong></li><li><strong>Opret et workspace og tilknyt et repository</strong></li><li><strong>Inviter dit team og begynd at oprette opgaver</strong></li></ol>
                 </section>
             </div>
             <footer class="public-footer">
@@ -431,7 +431,7 @@
                         <select id="workspace-github-mode">
                             <option value="none">Uden repository</option>
                             <option value="create">Opret nyt repository</option>
-                            <option value="import">Importér eksisterende repository</option>
+                            <option value="import">Importer eksisterende repository</option>
                         </select>
                         <div id="workspace-github-create" hidden>
                             <label for="workspace-repo-name">Repository-navn</label>
@@ -491,7 +491,7 @@
             <section id="activity-list" class="tf2-panel"></section>
         </main>
         <main id="notifications-page" style="display: none;">
-            <header><div><h1>Notifikationer</h1><p id="notification-summary">Dine opgavenotifikationer på tværs af workspaces.</p></div><div class="ghapp-actions"><button id="notification-refresh">Opdater</button><button id="notification-read-all">Markér alle læst</button></div></header>
+            <header><div><h1>Notifikationer</h1><p id="notification-summary">Dine opgavenotifikationer på tværs af workspaces.</p></div><div class="ghapp-actions"><button id="notification-refresh">Opdater</button><button id="notification-read-all">Marker alle læst</button></div></header>
             <section id="notification-list" class="tf2-panel"></section>
         </main>
         <main id="projects-page" style="display: none;">
@@ -499,7 +499,7 @@
             <div id="projects-view"></div>
         </main>
         <main id="tasks-page" style="display: none;">
-            <header><div><h1>Mine opgaver</h1><p>Find opgaver, prioritér og flyt dem mellem statusser.</p></div><button class="primary-button" id="page-new-task">+ Ny opgave</button></header>
+            <header><div><h1>Mine opgaver</h1><p>Find opgaver, prioriter og flyt dem mellem statusser.</p></div><button class="primary-button" id="page-new-task">+ Ny opgave</button></header>
             <label class="filter-toggle"><input type="checkbox" id="assigned-only" checked> Kun mine tildelte opgaver</label>
             <div id="tasks-view"></div>
         </main>
@@ -517,9 +517,9 @@
             </div>
         </main>
         <main id="members-page" style="display: none;">
-            <header><div><h1>Medlemmer</h1><p>Se hvem du arbejder sammen med, og invitér nye medlemmer.</p></div></header>
+            <header><div><h1>Medlemmer</h1><p>Se hvem du arbejder sammen med, og inviter nye medlemmer.</p></div></header>
             <div class="team-layout"><section class="content-panel">
-                <h2>Invitér til workspace</h2>
+                <h2>Inviter til workspace</h2>
                 <form id="invite-form"><label for="team-workspace">Workspace</label><select id="team-workspace" required></select><label for="invite-email">Brugerens e-mail</label><input id="invite-email" type="email" placeholder="navn@eksempel.dk" required><button class="primary-button">Send invitation</button></form>
                 <p class="panel-note">Modtageren skal have en TaskFlow-konto. Invitationen vises i appen.</p>
             </section><section class="content-panel"><div class="panel-title"><h2>Medlemmer</h2><span id="member-count"></span></div><div id="member-list" class="member-list"></div></section></div>
@@ -552,7 +552,7 @@
                     <p id="profile-sync-status" class="panel-note"></p>
                     <div class="profile-github-stats" id="profile-github-stats" hidden></div>
                 </section>
-                <section class="tf2-panel account-settings"><h2>Konto og data</h2><p>Eksportér en kopi af dine egne registreringer, som du har adgang til.</p><button id="export-account-button">Eksportér mine data</button><div><a href="/privacy" target="_blank" rel="noopener">Data og privatliv ↗</a></div></section>
+                <section class="tf2-panel account-settings"><h2>Konto og data</h2><p>Eksporter en kopi af dine egne registreringer, som du har adgang til.</p><button id="export-account-button">Eksporter mine data</button><div><a href="/privacy" target="_blank" rel="noopener">Data og privatliv ↗</a></div></section>
             </div>
         </main>
         </div>
