@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>TaskFlow – åbner siden</title>
   <script>
-    if (/^\/(?:login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)$/.test(location.pathname)) {
+    if (/^\/(?:taskflow|login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)$/.test(location.pathname)) {
       location.replace('/?__tf_route=' + encodeURIComponent(location.pathname + location.search) + location.hash)
     }
   </script>
@@ -18,3 +18,4 @@
   <a style="color:#b7aaff" href="/">Til forsiden</a>
 </body>
 </html>
+
