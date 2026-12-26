@@ -29,6 +29,18 @@ jobs:
           test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
           npm run build
           test -f dist/404.html && test -f dist/CNAME
+      - uses: actions/checkout@v6
+        with:
+          repository: rickosde/ricko-ui
+          path: ricko-ui-source
+          persist-credentials: false
+      - name: Assemble Ricko Development portfolio
+        run: |
+          mkdir -p dist/taskflow dist/ricko-ui
+          mv dist/index.html dist/taskflow/index.html
+          mv dist/portfolio.html dist/index.html
+          cp -R ricko-ui-source/index.html ricko-ui-source/assets ricko-ui-source/components ricko-ui-source/starter ricko-ui-source/examples dist/ricko-ui/
+          test -f dist/taskflow/index.html && test -f dist/ricko-ui/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
@@ -45,3 +57,4 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
