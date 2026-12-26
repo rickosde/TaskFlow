@@ -4,13 +4,16 @@
         <script>
             (() => {
                 const route = new URLSearchParams(location.search).get('__tf_route')
-                if (location.pathname !== '/' || !route || !route.startsWith('/') || route.startsWith('//')) return
-                try {
-                    const target = new URL(route, location.origin)
-                    if (target.origin !== location.origin) return
-                    if (!/^\/(?:login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)?$/.test(target.pathname)) return
-                    history.replaceState(null, '', target.pathname + target.search + location.hash)
-                } catch {}
+                if (route && route.startsWith('/') && !route.startsWith('//')) {
+                    try {
+                        const target = new URL(route, location.origin)
+                        if (target.origin === location.origin && /^\/(?:taskflow|login|register|privacy|workspace|projects|tasks|calendar|github|repositories|editor|activity|members|notifications|invitations|user|empty|(?:workspace|project|task)\/[a-zA-Z0-9-]+)$/.test(target.pathname)) {
+                            history.replaceState(null, '', target.pathname + target.search + location.hash)
+                            return
+                        }
+                    } catch {}
+                }
+                if (location.pathname === '/taskflow/' || location.pathname === '/') history.replaceState(null, '', '/taskflow' + location.search + location.hash)
             })()
         </script>
         <meta charset="UTF-8" />
@@ -36,8 +39,8 @@
         <div id="root">
         <div id="public-site">
             <header class="public-nav">
-                <a class="public-brand" href="/" aria-label="TaskFlow forside"><span class="tf-logo" aria-hidden="true"><i></i><i></i><i></i></span>TaskFlow</a>
-                <nav aria-label="Hovedmenu"><a href="#funktioner">Funktioner</a><a href="#workflow">Kom i gang</a><a href="https://github.com/rickosde/TaskFlow" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+                <a class="public-brand" href="/taskflow" aria-label="TaskFlow forside"><span class="tf-logo" aria-hidden="true"><i></i><i></i><i></i></span>TaskFlow</a>
+                <nav aria-label="Hovedmenu"><a href="/">Ricko Development</a><a href="#funktioner">Funktioner</a><a href="#workflow">Kom i gang</a><a href="https://github.com/rickosde/TaskFlow" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
                 <div class="public-actions"><a class="nav-login" href="/login">Log ind</a><a href="/register" class="public-primary">Opret konto</a></div>
             </header>
             <div class="public-body">
@@ -94,19 +97,19 @@
                 </section>
             </div>
             <footer class="public-footer">
-                <div><a class="public-brand" href="/"><span class="tf-logo" aria-hidden="true"><i></i><i></i><i></i></span>TaskFlow</a><span>Ricko Development</span></div>
+                <div><a class="public-brand" href="/taskflow"><span class="tf-logo" aria-hidden="true"><i></i><i></i><i></i></span>TaskFlow</a><span>Ricko Development</span></div>
                 <div><a href="https://github.com/rickosde/TaskFlow" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/privacy">Data og privatliv</a><a href="/login">Log ind</a></div>
             </footer>
         </div>
         <section id="privacy-page" class="public-privacy" hidden>
-            <a href="/" class="public-brand">← TaskFlow</a><h1>Data og privatliv</h1>
+            <a href="/taskflow" class="public-brand">← TaskFlow</a><h1>Data og privatliv</h1>
             <p>TaskFlow gemmer dine konto- og projektoplysninger i Supabase. GitHub-forbindelsen viser profiloplysninger og repositories, som du giver adgang til. Når du forbinder GitHub App, gemmes den midlertidige adgangstoken krypteret i Supabase og ikke i brugerfladen.</p>
             <h2>Workspaces og adgang</h2><p>Medlemmer af et workspace kan tilgå dets projekter, opgaver, kommentarer og aktivitet. Invitationer behandles inde i TaskFlow. Adgang til private GitHub-repositories kræver også relevante tilladelser på GitHub.</p>
             <h2>Dine data</h2><p>Du kan eksportere de egne registreringer, som du stadig har adgang til, på din profil. Du kan afbryde GitHub App-forbindelsen og tilbagekalde appens autorisation i GitHub-indstillingerne. Ved spørgsmål om konto eller sletning kan du kontakte <a href="mailto:kontakt@rickodevelopment.dk">kontakt@rickodevelopment.dk</a>.</p>
             <a href="/login" class="public-primary">Log ind</a>
         </section>
         <section id="login-section" style="display: none;">
-            <a href="/" class="auth-home">← Til forsiden</a><h2>Log ind</h2>
+            <a href="/taskflow" class="auth-home">← Til forsiden</a><h2>Log ind</h2>
             <label for="email">E-mail</label>
             <input type="email" id="email" placeholder="E-mail" autocomplete="email" aria-label="E-mail" />
             <label for="password">Adgangskode</label>
@@ -117,7 +120,7 @@
             <p>Har du ikke en konto? <a href="#" id="show-register">Opret konto</a></p>
         </section>
         <section id="register-section" style="display: none;">
-            <a href="/" class="auth-home">← Til forsiden</a><h2>Opret konto</h2>
+            <a href="/taskflow" class="auth-home">← Til forsiden</a><h2>Opret konto</h2>
             <p class="github-register-info">Brug din GitHub-konto til at oprette TaskFlow og få dine repositories på dashboardet.</p>
             <button id="register-button" class="github-auth-button">Opret med GitHub</button>
             <p>Har du allerede en konto? <a href="#" id="show-login">Log ind</a></p>
@@ -136,7 +139,7 @@
             </div>
             <div class="sidebar-label" id="workspace-navigation-label">Oversigt</div>
             <nav class="sidebar-nav">
-                <a href="/" data-route="/">
+                <a href="/taskflow" data-route="/taskflow">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="7" rx="1"/>
                         <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -574,3 +577,4 @@
         </dialog>
     </body>
     </html>
+

@@ -74,7 +74,7 @@ loginButton.addEventListener('click', async () => {
         return
     }
 
-    history.replaceState({}, '', '/')
+    history.replaceState({}, '', '/taskflow')
     await checkUserSession()
 })
 
@@ -114,7 +114,7 @@ async function checkUserSession() {
         }
     } else {
         const path = location.pathname
-        if (!['/','/login','/register','/privacy'].includes(path)) history.replaceState({}, '', '/login')
+        if (!['/taskflow','/login','/register','/privacy'].includes(path)) history.replaceState({}, '', '/login')
         showPublicView()
         setGithubUser(null)
     }
@@ -137,13 +137,13 @@ logoutButton.addEventListener('click', async () => {
     document.getElementById('window-bar').hidden = true
     email.value = ''
     password.value = ''
-    history.replaceState({}, '', '/')
+    history.replaceState({}, '', '/taskflow')
     renderPage()
-    showPublicView('/')
+    showPublicView('/taskflow')
 })
 
 addProjectButton.addEventListener('click', async () => {
-    navigate('/')
+    navigate('/taskflow')
 
     resetProjectForm()
     await loadWorkspaceOptions()
@@ -252,7 +252,7 @@ function renderExplorer() {
         loose.append(explorerButton(project, 'project'))
     }
     for (const button of document.querySelectorAll('.explorer-item')) {
-        button.classList.toggle('active', button.dataset.path === location.pathname || (location.pathname === '/' && button.dataset.path === '/workspace/' + activeWorkspaceId))
+        button.classList.toggle('active', button.dataset.path === location.pathname || (location.pathname === '/taskflow' && button.dataset.path === '/workspace/' + activeWorkspaceId))
     }
 }
 
@@ -275,7 +275,7 @@ function updateProjectInfo() {
 }
 
 const routes = {
-    '/': document.getElementById('dashboard'),
+    '/taskflow': document.getElementById('dashboard'),
     '/workspace': document.getElementById('workspace-page'),
     '/github': document.getElementById('github-app-page'),
     '/activity': document.getElementById('activity-page'),
@@ -343,7 +343,7 @@ function restoreTabs() {
     if (!currentUserId) return
     try {
         const saved = JSON.parse(localStorage.getItem(tabsKey()) || 'null')
-        if (saved && Array.isArray(saved.tabs)) openTabs = [...new Set(saved.tabs.filter(validPath))]
+        if (saved && Array.isArray(saved.tabs)) openTabs = [...new Set(saved.tabs.map(path => path === '/' ? '/taskflow' : path).filter(validPath))]
     } catch {}
 }
 
@@ -383,7 +383,7 @@ function syncWorkspaceFromUrl(force = false) {
 
 function selectWorkspace(id) {
     if (id && !cachedWorkspaces.some(workspace => workspace.id === id)) return
-    navigate('/', id)
+    navigate('/taskflow', id)
 }
 
 function renderPage() {
@@ -393,7 +393,7 @@ function renderPage() {
         history.replaceState({}, '', scopeUrl('/github', activeWorkspaceId))
         requested = '/github'
     }
-    const path = Object.hasOwn(routes, requested) ? requested : '/'
+    const path = Object.hasOwn(routes, requested) ? requested : '/taskflow'
     const detail = /^\/(workspace|project|task)\/[^/]+$/.test(requested)
     const empty = requested === '/empty'
     if (!empty && !openTabs.includes(detail ? requested : path)) openTabs.push(detail ? requested : path)
@@ -728,7 +728,7 @@ const taskForm = document.getElementById('task-form')
 const taskFormSection = document.getElementById('task-form-section')
 
 document.getElementById('add-task-button').addEventListener('click', async () => {
-    navigate('/')
+    navigate('/taskflow')
 
     resetTaskForm()
     await loadProjectOptions()
@@ -825,7 +825,7 @@ async function loadTasks() {
     openTabs = openTabs.filter(validPath)
     updateGithubViews()
     if (['/repositories','/editor'].includes(location.pathname)) history.replaceState({}, '', scopeUrl('/github',activeWorkspaceId))
-    if (!validPath(location.pathname) && location.pathname !== '/empty') history.replaceState({}, '', scopeUrl('/', activeWorkspaceId))
+    if (!validPath(location.pathname) && location.pathname !== '/empty') history.replaceState({}, '', scopeUrl('/taskflow', activeWorkspaceId))
     renderPage()
 }
 
@@ -1061,7 +1061,7 @@ async function deleteTask(taskId) {
 }
 
 async function editTask(task) {
-    navigate('/')
+    navigate('/taskflow')
     await loadProjectOptions()
 
     editingTaskId = task.id
@@ -1081,7 +1081,7 @@ async function editTask(task) {
 }
 
 async function editProject(project) {
-    navigate('/')
+    navigate('/taskflow')
     await loadWorkspaceOptions()
 
     editingProjectId = project.id
@@ -1538,7 +1538,7 @@ let openTabs = []
 let activeTab = ''
 let draggedTab = null
 const pageNames = {
-    '/': 'Dashboard', '/workspace': 'Workspaces', '/projects': 'Projekter',
+    '/taskflow': 'Dashboard', '/workspace': 'Workspaces', '/projects': 'Projekter',
     '/tasks': 'Mine opgaver', '/calendar': 'Kalender', '/members': 'Medlemmer',
     '/invitations': 'Invitationer', '/user': 'Min profil', '/github': 'GitHub', '/activity': 'Aktivitet', '/notifications': 'Notifikationer'
 }
@@ -1556,6 +1556,7 @@ function validPath(path) {
 }
 
 function navigate(path, scopeId = activeWorkspaceId) {
+    if (path === '/') path = '/taskflow'
     if (scopeReady && /^\/(workspace|project|task)\/[^/]+$/.test(path)) {
         const detailScope = workspaceForDetail(path, cachedWorkspaces, cachedProjects, cachedTasks)
         if (detailScope && cachedWorkspaces.some(workspace => workspace.id === detailScope)) scopeId = detailScope
@@ -1567,8 +1568,8 @@ function navigate(path, scopeId = activeWorkspaceId) {
 }
 
 function pathParts(path) {
-    const parts = [['TaskFlow', '/']]
-    if (currentWorkspace()) parts.push([currentWorkspace().name, '/'])
+    const parts = [['TaskFlow', '/taskflow']]
+    if (currentWorkspace()) parts.push([currentWorkspace().name, '/taskflow'])
     const item = findDetail(path)
     if (!item) {
         if (pageNames[path]) parts.push([pageNames[path], path])
@@ -1588,7 +1589,7 @@ function pathParts(path) {
 
 function parentPath(path) {
     const item = findDetail(path)
-    if (!item) return path === '/' || path === '/empty' || !path ? null : '/'
+    if (!item) return path === '/taskflow' || path === '/empty' || !path ? null : '/taskflow'
 
     const type = path.split('/')[1]
     if (type === 'workspace') return '/workspace'
@@ -1600,7 +1601,7 @@ function parentPath(path) {
         const projectPath = item.project_id ? '/project/' + item.project_id : ''
         return projectPath && validPath(projectPath) ? projectPath : '/tasks'
     }
-    return '/'
+    return '/taskflow'
 }
 
 function drawNavigation() {
@@ -1611,7 +1612,7 @@ function drawNavigation() {
         tab.className = 'editor-tab' + (path === activeTab ? ' active' : '')
         tab.draggable = true
         const label = document.createElement('button')
-        label.textContent = findDetail(path)?.name || findDetail(path)?.title || (path === '/' && currentWorkspace() ? currentWorkspace().name : pageNames[path]) || 'Detaljer'
+        label.textContent = findDetail(path)?.name || findDetail(path)?.title || (path === '/taskflow' && currentWorkspace() ? currentWorkspace().name : pageNames[path]) || 'Detaljer'
         label.onclick = () => navigate(path)
         const close = document.createElement('button')
         close.textContent = '×'
@@ -1740,3 +1741,4 @@ initGithub({ showToast, navigate, onProfile: syncGithubName, workspaceScope: () 
     if (findDetail(location.pathname)) renderDetail(location.pathname)
 } })
 checkUserSession()
+
