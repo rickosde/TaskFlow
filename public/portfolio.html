@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ricko — Webudvikler</title>
-<meta name="description" content="Ricko Development — personlig portfolio, Ricko UI og TaskFlow.">
-<meta name="theme-color" content="#14151a">
+<title>Ricko Development — Ricko, IT-elev og webudvikler</title>
+<meta name="description" content="Jeg hedder Ricko, læser IT – Netværk og Design og udvikler Ricko UI, TaskFlow og andre webprojekter.">
+<meta name="theme-color" content="#11151b">
 <link rel="icon" type="image/webp" href="/rickologo.webp">
 <script>
 (() => {
@@ -15,108 +15,114 @@
 })();
 </script>
 <style>
-:root{color-scheme:dark;--background:#14151a;--ink:#f7f5ed;--muted:#a9a9a8;--lime:#d8fa69;--violet:#a9a0ff;--line:#39393d;font-family:Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}
+:root{color-scheme:dark;--background:#11151b;--surface:#181e26;--ink:#f4f6f7;--muted:#aeb8c3;--lime:#d8f46e;--violet:#b8adff;--cyan:#6ee0f6;--line:#303a45;--gutter:clamp(20px,5.6vw,88px);font-family:Arial,Helvetica,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
 body{margin:0;background:var(--background);color:var(--ink);min-height:100vh}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--lime);outline-offset:7px}
-.shell{max-width:1512px;margin:auto;padding:0 clamp(22px,6vw,94px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 0;border-bottom:1px solid var(--line)}
-.brand{font-size:20px;font-weight:800;letter-spacing:-.08em}.brand span{color:var(--lime)}
-header nav{display:flex;gap:24px;font-size:13px;font-weight:600;align-items:center}header nav a:hover,footer a:hover{color:var(--lime)}
-.hero{padding:clamp(55px,9vw,125px) 0 24px;text-align:center;position:relative}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.dot{height:8px;width:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px #d8fa6955}
-h1{font-size:clamp(88px,19.5vw,245px);line-height:.77;letter-spacing:-.105em;margin:40px 0 34px;font-weight:800;white-space:nowrap}h1 span{color:var(--lime);letter-spacing:-.13em}
-.intro{max-width:510px;margin:auto;color:var(--muted);font-size:clamp(16px,1.8vw,20px);line-height:1.55}.intro strong{color:var(--ink);font-weight:600}
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,9vw,136px);position:relative;padding:0 0 70px}
-.project{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:0;transition:transform .25s ease}
-.project:hover{transform:translateY(-8px)}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:6px}
+::selection{background:var(--lime);color:var(--background)}
+.shell{max-width:1512px;margin:auto;padding:0 var(--gutter)}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-.065em}.brand img{width:46px;height:46px;object-fit:contain;flex-shrink:0}.brand .brand-dot{color:var(--cyan)}
+header nav{display:flex;gap:clamp(14px,2.6vw,34px);font-size:14px;font-weight:600;align-items:center;flex-wrap:wrap}
+header nav a,footer a{color:var(--muted);transition:color .18s}header nav a:hover,footer a:hover{color:var(--cyan)}
+.hero{padding:clamp(55px,8.2vw,116px) 0 0;text-align:center;position:relative}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.dot{height:8px;width:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px #6ee0f655}
+h1{font-size:clamp(78px,18.3vw,238px);line-height:.82;letter-spacing:-.105em;margin:34px 0 28px;font-weight:800;white-space:nowrap}h1 span{color:var(--lime);letter-spacing:-.13em}
+.intro{max-width:580px;margin:0 auto;color:var(--muted);font-size:clamp(16px,1.65vw,20px);line-height:1.55}.intro strong{color:var(--ink);font-weight:700}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,7vw,100px);position:relative;padding:0 0 clamp(58px,7vw,105px)}
+.project{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:0;transition:transform .24s ease}
 .project.ui{color:var(--lime)}.project.task{color:var(--violet)}
-.arrow{height:clamp(125px,18vw,246px);width:100%;overflow:visible;display:block;transition:transform .3s ease}
-.project:hover .arrow{transform:translateY(6px) scale(1.035)}
-.arrow path{fill:none;stroke:currentColor;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.arrow .echo{stroke-width:1.5;opacity:.42;stroke-dasharray:3 10}
-.card{min-height:175px;border:1px solid currentColor;border-radius:2px;padding:24px 24px 26px;display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:20px;position:relative;background:color-mix(in srgb,currentColor 4%,var(--background));transition:background .25s}
-.project:hover .card{background:color-mix(in srgb,currentColor 11%,var(--background))}
-.card small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.card h2{grid-column:1;font-size:clamp(32px,4.7vw,72px);line-height:.9;letter-spacing:-.07em;margin:0;color:var(--ink)}
-.card p{grid-column:1;color:var(--muted);font-size:15px;margin:0;line-height:1.5}
-.launch{grid-column:2;grid-row:1/span 3;align-self:center;display:grid;place-items:center;width:56px;height:56px;border:1px solid currentColor;border-radius:50%;font-size:29px;transition:background .2s,color .2s}
-.project:hover .launch{background:currentColor}.project:hover .launch span{color:var(--background)}
-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;padding:22px 0 32px;font-size:12px;color:var(--muted)}
-@media(max-width:650px){header nav{gap:14px}.brand{font-size:18px}header{padding:21px 0}.hero{padding-top:64px}.hero h1{font-size:clamp(75px,22vw,140px);margin:30px 0 25px}.projects{gap:14px;padding-bottom:48px}.arrow{height:100px}.arrow path{stroke-width:4}.card{padding:15px 12px;min-height:160px;gap:12px;grid-template-columns:1fr}.card small{font-size:9px}.card h2{font-size:clamp(26px,7vw,40px)}.card p{font-size:12px}.launch{grid-column:1;grid-row:auto;width:33px;height:33px;font-size:17px;justify-self:end}.intro{font-size:16px}.eyebrow{font-size:10px}footer{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-
-.about{border-top:1px solid var(--line);padding:74px 0 84px}
-.about-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:42px}
-.about-heading h2{font-size:clamp(48px,8vw,106px);letter-spacing:-.08em;line-height:.95;margin:0;font-weight:800}.about-heading h2 span{color:var(--lime)}
-.about-heading p{max-width:320px;color:var(--muted);font-size:15px;line-height:1.55;margin:0}
-.about-layout{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(26px,5vw,76px)}
-.about-column{min-width:0}.about-section-title{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;font-weight:700}.about-section-title::before{content:"";width:20px;height:2px;background:var(--lime)}
-.about-block{padding:24px 0;border-top:1px solid var(--line)}.about-block:last-child{border-bottom:1px solid var(--line)}.about-block h4{font-size:clamp(22px,2.4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}.about-block p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.6}.about-block small{color:var(--muted);font-size:12px;font-weight:600}.about-meta{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--lime)}
-.education{margin-bottom:46px}.education h4{font-size:clamp(24px,3vw,42px);letter-spacing:-.06em;line-height:1.1;margin:7px 0 12px}.education>p{font-size:15px;color:var(--muted);line-height:1.6;margin:0 0 30px}
-.timeline{position:relative;padding-left:34px}.timeline::before{content:"";position:absolute;left:8px;top:17px;bottom:20px;width:1px;background:var(--line)}
-.milestone{position:relative;padding:0 0 26px}.milestone:last-child{padding-bottom:0}.milestone::before{position:absolute;left:-32px;top:9px;content:"";width:13px;height:13px;background:var(--background);border:2px solid var(--muted);border-radius:50%}.milestone.is-active::before,.milestone.is-done::before{background:var(--lime);border-color:var(--lime)}.milestone.is-active::before{box-shadow:0 0 0 5px #d8fa6926}.milestone h5{font-size:21px;letter-spacing:-.035em;margin:4px 0 5px}.milestone time{display:block;color:var(--muted);font-size:12px}.milestone .status{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:inline-block;margin-top:8px}.milestone.is-active .status,.milestone.is-done .status{color:var(--lime)}
-.progress-box{border:1px solid var(--line);background:#191a20;padding:21px;margin:12px 0 24px}.progress-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.progress-heading span{font-size:13px;color:var(--muted)}.progress-heading strong{font-size:35px;font-variant-numeric:tabular-nums;letter-spacing:-.07em;color:var(--lime)}
-.education-progress{display:block;width:100%;height:8px;margin:14px 0 12px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--line);color:var(--lime)}.education-progress::-webkit-progress-bar{background:var(--line)}.education-progress::-webkit-progress-value{background:var(--lime);border-radius:20px;transition:width .5s ease}.education-progress::-moz-progress-bar{background:var(--lime);border-radius:20px}
+.project:hover,.project:focus-visible{transform:translateY(-5px)}
+.arrow{height:clamp(110px,16vw,224px);width:100%;overflow:visible;display:block;transition:transform .3s ease}
+.project:hover .arrow,.project:focus-visible .arrow{transform:translateY(5px) scale(1.025)}
+.arrow path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.arrow .echo{stroke-width:1.3;opacity:.38;stroke-dasharray:3 10}
+.card{min-height:186px;border:1px solid color-mix(in srgb,currentColor 70%,var(--line));border-radius:8px;padding:clamp(19px,2.5vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:space-between;gap:16px;position:relative;background:color-mix(in srgb,currentColor 5%,var(--surface));transition:background .24s,border-color .24s;flex:1}
+.project:hover .card,.project:focus-visible .card{background:color-mix(in srgb,currentColor 12%,var(--surface));border-color:currentColor}
+.card small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.card h2{grid-column:1;font-size:clamp(32px,4.7vw,68px);line-height:.96;letter-spacing:-.065em;margin:0;color:var(--ink)}
+.card p{grid-column:1;color:var(--muted);font-size:15px;margin:0;line-height:1.5;max-width:35ch}
+.launch{grid-column:2;grid-row:1/span 3;align-self:center;display:grid;place-items:center;width:54px;height:54px;border:1px solid currentColor;border-radius:50%;font-size:28px;transition:background .2s,color .2s,transform .2s}
+.project:hover .launch,.project:focus-visible .launch{background:currentColor;transform:rotate(8deg)}.project:hover .launch span,.project:focus-visible .launch span{color:var(--background)}
+.about{border-top:1px solid var(--line);padding:clamp(54px,7vw,90px) 0 clamp(60px,8vw,100px)}
+.about-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:28px;margin-bottom:clamp(35px,5vw,64px)}
+.about-heading h2,.contact-heading h2{font-size:clamp(50px,8.1vw,106px);letter-spacing:-.08em;line-height:.94;margin:0;font-weight:800}
+.about-heading h2 span{color:var(--lime)}
+.about-heading p{color:var(--muted);font-size:clamp(16px,1.6vw,20px);line-height:1.55;margin:0;max-width:480px}
+.about-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(35px,6.6vw,100px)}
+.about-column{min-width:0}
+.about-section-title{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 17px;font-weight:700}.about-section-title::before{content:"";width:20px;height:2px;background:var(--cyan)}
+.about-block{padding:21px 0;border-top:1px solid var(--line)}.about-block:last-child{border-bottom:1px solid var(--line)}
+.about-block h4{font-size:clamp(23px,2.5vw,33px);line-height:1.15;letter-spacing:-.045em;margin:8px 0}
+.about-block p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.65}.about-block small{color:var(--muted);font-size:13px;font-weight:600}
+.about-meta{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--cyan)}
+.education{margin-bottom:38px}.education h4{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;line-height:1.1;margin:7px 0 12px}.education>p{font-size:15px;color:var(--muted);line-height:1.6;margin:0 0 28px}
+.timeline{position:relative;padding-left:34px}.timeline::before{content:"";position:absolute;left:8px;top:15px;bottom:22px;width:1px;background:var(--line)}
+.milestone{position:relative;padding:0 0 26px}.milestone:last-child{padding-bottom:0}
+.milestone::before{position:absolute;left:-32px;top:7px;content:"";width:13px;height:13px;background:var(--background);border:2px solid var(--muted);border-radius:50%}
+.milestone.is-active::before,.milestone.is-done::before{background:var(--lime);border-color:var(--lime)}.milestone.is-active::before{box-shadow:0 0 0 5px #d8f46e26}
+.milestone h5{font-size:21px;letter-spacing:-.035em;margin:5px 0}.milestone time{display:block;color:var(--muted);font-size:13px}.milestone .status{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;display:inline-block;margin-top:8px}
+.milestone.is-active .status,.milestone.is-done .status{color:var(--lime)}
+.milestone>p{font-size:14px;color:var(--muted);margin:8px 0 0}
+.progress-box{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:20px;margin:12px 0 0}
+.progress-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.progress-heading span{font-size:13px;color:var(--muted)}.progress-heading strong{font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-.06em;color:var(--lime)}
+.education-progress{display:block;width:100%;height:9px;margin:12px 0;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--line);color:var(--lime)}.education-progress::-webkit-progress-bar{background:var(--line)}.education-progress::-webkit-progress-value{background:linear-gradient(90deg,#9ccf78,var(--lime));border-radius:20px;transition:width .5s ease}.education-progress::-moz-progress-bar{background:var(--lime);border-radius:20px}
 .progress-detail{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;line-height:1.5}.progress-detail strong{color:var(--ink);font-weight:600}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 30px}.skills span{font-size:13px;color:var(--ink);border:1px solid var(--line);padding:8px 11px}.about-link{display:inline-flex;color:var(--violet);font-size:13px;font-weight:600;margin-top:13px}.about-link:hover{text-decoration:underline}
-.about-copy{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 34px}.about-copy strong{color:var(--ink)}
-
-@media(max-width:850px){.about-layout{grid-template-columns:1fr}.about-heading{align-items:start;flex-direction:column}.about{padding:50px 0}.education{margin-bottom:24px}}
-@media(max-width:420px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between}.progress-detail{flex-direction:column;gap:3px}.about-heading{margin-bottom:28px}}
-
-.contact-section{border-top:1px solid var(--line);padding:clamp(46px,7vw,100px) 0 70px}
-.contact-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 24px}
-.contact-heading h2{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.085em;line-height:.94;margin:0}.contact-heading h2 span{color:var(--violet)}
-.contact-heading p{color:var(--muted);max-width:320px;font-size:15px;line-height:1.55;margin:0}
-.contact-target{display:block;color:var(--lime);position:relative;padding-top:clamp(76px,10vw,145px)}
-.contact-arrow{position:absolute;left:8%;top:-6px;width:84%;height:clamp(85px,12vw,165px);overflow:visible;pointer-events:none;transition:transform .28s}
-.contact-arrow path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.contact-arrow .trace{stroke-width:1.5;stroke-dasharray:3 10;opacity:.5}
-.contact-target:hover .contact-arrow{transform:translateY(7px)}
-.contact-mail{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid currentColor;background:#1f2420;padding:clamp(18px,3vw,38px);transition:background .25s,color .25s;min-width:0}
-.contact-mail strong{font-size:clamp(20px,5.6vw,78px);font-weight:800;letter-spacing:-.065em;overflow-wrap:anywhere;line-height:1.05}.contact-mail small{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
-.contact-target:hover .contact-mail{background:var(--lime);color:var(--background)}
-.contact-mail .launch{flex-shrink:0}
-@media(max-width:650px){.contact-heading{flex-direction:column;align-items:start}.contact-mail .launch{width:37px;height:37px;font-size:19px}.contact-mail small{font-size:10px}.contact-arrow path{stroke-width:4}}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 34px}.skills span{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:var(--surface)}
+.about-link{display:inline-flex;color:var(--cyan);font-size:14px;font-weight:600;margin-top:13px}.about-link:hover{text-decoration:underline;text-underline-offset:4px}
+.about-copy{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 20px}.about-copy:last-of-type{margin-bottom:32px}.about-copy strong{color:var(--ink)}
+.contact-section{border-top:1px solid var(--line);padding:clamp(50px,7vw,94px) 0 clamp(54px,7vw,90px)}
+.contact-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;margin:0 0 18px}.contact-heading h2 span{color:var(--violet)}.contact-heading p{color:var(--muted);max-width:420px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;margin:0}
+.contact-target{display:block;color:var(--cyan);position:relative;padding-top:clamp(70px,10vw,145px)}.contact-arrow{position:absolute;left:8%;top:-6px;width:84%;height:clamp(85px,12vw,165px);overflow:visible;pointer-events:none;transition:transform .28s}
+.contact-arrow path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.contact-arrow .trace{stroke-width:1.5;stroke-dasharray:3 10;opacity:.45}
+.contact-target:hover .contact-arrow,.contact-target:focus-visible .contact-arrow{transform:translateY(7px)}
+.contact-mail{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid currentColor;border-radius:8px;background:color-mix(in srgb,var(--cyan) 7%,var(--surface));padding:clamp(18px,3vw,38px);transition:background .25s,color .25s;min-width:0}
+.contact-mail>div:first-child{min-width:0}.contact-mail strong{font-size:clamp(19px,5.2vw,74px);font-weight:800;letter-spacing:-.055em;overflow-wrap:anywhere;line-height:1.12}.contact-mail small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.contact-target:hover .contact-mail,.contact-target:focus-visible .contact-mail{background:var(--cyan);color:var(--background)}.contact-mail .launch{flex-shrink:0}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;padding:22px 0 32px;font-size:13px;color:var(--muted)}
+@media(max-width:850px){.about-layout{grid-template-columns:1fr;gap:40px}.about-heading,.contact-heading{grid-template-columns:1fr;gap:16px}.education{margin-bottom:32px}.about-heading p,.contact-heading p{max-width:560px}}
+@media(max-width:650px){header{padding:16px 0;gap:12px}.brand{font-size:18px}.brand img{width:38px;height:38px}header nav{gap:14px;font-size:13px}.hero{padding-top:55px}.hero h1{font-size:clamp(78px,22vw,140px);margin:25px 0 23px}.projects{gap:14px}.arrow{height:105px}.arrow path,.contact-arrow path{stroke-width:4}.card{padding:16px 13px;min-height:182px;gap:12px;grid-template-columns:minmax(0,1fr)}.card small{font-size:10px;letter-spacing:.05em}.card h2{font-size:clamp(25px,6.3vw,40px);overflow-wrap:anywhere}.card p{font-size:13px}.launch{grid-column:1;grid-row:auto;width:35px;height:35px;font-size:19px;justify-self:end}.intro{font-size:16px}.eyebrow{font-size:10px}.contact-mail .launch{width:36px;height:36px}.contact-mail small{font-size:10px}.contact-arrow{left:0;width:100%}}
+@media(max-width:425px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between;gap:10px}.card{padding:14px 11px}.progress-box{padding:15px}.progress-detail{flex-direction:column;gap:3px}.about-heading{margin-bottom:30px}.timeline{padding-left:27px}.milestone::before{left:-25px}.timeline::before{left:8px}.contact-mail{gap:9px}.contact-mail strong{font-size:clamp(17px,5vw,22px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header>
-<a class="brand" href="/" style="display:inline-flex;align-items:center;gap:3px"><img src="/rickologo.webp" width="46" height="46" alt="" style="object-fit:contain;flex-shrink:0"><span style="color:inherit">ricko<span>.</span>development</span></a>
-<nav aria-label="Navigation"><a href="#om-mig">Om mig</a><a href="https://github.com/rickosde">GitHub ↗</a><a href="#kontakt">Kontakt ↗</a></nav>
+<a class="brand" href="/" aria-label="Ricko Development, forside"><img src="/rickologo.webp" width="46" height="46" alt=""><span>ricko<span class="brand-dot">.</span>development</span></a>
+<nav aria-label="Navigation"><a href="#projekter">Projekter</a><a href="#om-mig">Om mig</a><a href="https://github.com/rickosde">GitHub ↗</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
 <div class="eyebrow"><span class="dot"></span> IT-elev &amp; webudvikler</div>
 <h1 id="name">Ricko<span>.</span></h1>
-<p class="intro">Jeg bygger <strong>digitale værktøjer til udviklere.</strong> Jeg læser IT på Syddansk Erhvervsskole og arbejder med programmering, webudvikling og open source.</p>
+<p class="intro">Jeg er IT-elev og webudvikler. Jeg bruger det, jeg lærer, til at bygge <strong>hjemmesider og værktøjer, jeg selv ville bruge.</strong></p>
 </section>
-<section class="projects" aria-label="Mine projekter">
+<section class="projects" id="projekter" aria-label="Mine projekter">
 <a class="project ui" href="/ricko-ui/" aria-label="Åbn Ricko UI komponentbibliotek">
 <svg class="arrow" viewBox="0 0 550 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="echo" d="M518 12 C 460 53 375 30 260 65 S 144 133 144 202"/><path d="M528 15 C 467 61 345 25 245 88 S 160 148 158 218 M122 178 L158 218 L198 180"/><path d="M169 68 L154 44 M142 81 L110 74 M185 56 L190 29"/></svg>
-<div class="card"><small>Komponentbibliotek</small><h2>Ricko UI</h2><p>Genbrugelige komponenter i HTML, CSS og JavaScript.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
+<div class="card"><small>Komponentbibliotek</small><h2>Ricko UI</h2><p>Mit UI-bibliotek med komponenter, kodeeksempler og dokumentation.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
 </a>
 <a class="project task" href="/taskflow" aria-label="Åbn TaskFlow projektstyring">
 <svg class="arrow" viewBox="0 0 550 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="echo" d="M22 16 C 108 64 210 7 314 74 S 423 146 401 202"/><path d="M17 15 C 102 81 207 18 305 88 S 409 160 399 218 M362 178 L399 218 L439 179"/><path d="M388 62 L410 40 M415 79 L440 72 M372 48 L368 25"/></svg>
-<div class="card"><small>Projektstyring</small><h2>TaskFlow</h2><p>Projekter, opgaver og GitHub samlet i ét workspace.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
+<div class="card"><small>Projektstyring</small><h2>TaskFlow</h2><p>Mit værktøj til at holde styr på projekter, opgaver og GitHub.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
 </a>
 </section>
 
 <section class="about" id="om-mig" aria-labelledby="about-title">
   <div class="about-heading">
     <div><h2 id="about-title">Om mig<span>.</span></h2></div>
-    <div><p>Min rejse inden for IT, mine projekter og min erfaring.</p></div>
+    <div><p>Jeg lærer bedst ved at bygge noget selv. Fra idé til kode, design og en færdig hjemmeside.</p></div>
   </div>
   <div class="about-layout">
     <div class="about-column">
       <h3 class="about-section-title">Uddannelse</h3>
       <div class="education" data-start="2026-08-03" data-next="2027-01-06">
         <h4>IT – Netværk og Design</h4>
-        <p>Syddansk Erhvervsskole · Fokus på IT, netværk, design og programmering.</p>
+        <p>Syddansk Erhvervsskole. Jeg arbejder med IT, netværk, design og programmering som en del af min uddannelse.</p>
         <div class="timeline">
           <div class="milestone is-active" id="gf1-milestone">
             <time id="gf1-date" datetime="2026-08-03">3. august 2026</time>
@@ -141,25 +147,24 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
         <span class="about-meta">Fritidsjob</span>
         <h4>POWER</h4>
         <small>Ungarbejder</small>
-        <p>Erfaring med kundeservice, samarbejde og ansvar i en elektronikbutik.</p>
+        <p>Ved siden af min uddannelse arbejder jeg hos POWER. Her lærer jeg at tage ansvar, samarbejde og hjælpe kunder med teknologi.</p>
       </article>
     </div>
     <div class="about-column">
-      <h3 class="about-section-title">Profil</h3>
-      <p class="about-copy">Jeg hedder Ricko, og jeg er <strong>IT-elev og webudvikler.</strong> Jeg interesserer mig for at bygge velfungerende hjemmesider, brugergrænseflader og digitale værktøjer. Jeg arbejder praktisk med mine egne projekter og udvikler løbende mine kompetencer.</p>
-      <h3 class="about-section-title">Kompetencer</h3>
+      <h3 class="about-section-title">Min tilgang til udvikling</h3>
+      <p class="about-copy">Jeg hedder Ricko, og jeg læser <strong>IT – Netværk og Design</strong>. Når jeg ikke er i skole, arbejder jeg med mine egne webprojekter. Jeg går op i, at en hjemmeside både ser ordentlig ud og fungerer i praksis.</p>
+      <p class="about-copy">TaskFlow begyndte som et skoleprojekt, og med Ricko UI bygger jeg komponenter, som andre udviklere kan bruge direkte i deres egne projekter. Jeg kan godt lide at tage en idé og gøre den til noget, der faktisk kan bruges.</p>
+      <h3 class="about-section-title">Det arbejder jeg med</h3>
       <div class="skills" aria-label="Teknologier"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>Supabase</span><span>Responsive UI</span><span>Netværk</span></div>
-      <h3 class="about-section-title">Projekter &amp; initiativer</h3>
-      <article class="about-block"><small>Webudvikling</small><h4>Ricko Development</h4><p>Mine egne hjemmesider og udviklingsprojekter.</p><a class="about-link" href="https://github.com/rickosde">GitHub ↗</a></article>
-      <article class="about-block"><small>Komponentbibliotek</small><h4>Ricko UI</h4><p>Genbrugelige webkomponenter og dokumentation, bygget uden frameworks.</p><a class="about-link" href="/ricko-ui/">Se biblioteket ↗</a></article>
-      <article class="about-block"><small>Projektstyring</small><h4>TaskFlow</h4><p>Et værktøj til at organisere projekter og opgaver med GitHub-integration.</p><a class="about-link" href="/taskflow">Åbn TaskFlow ↗</a></article>
-      <article class="about-block"><small>Udviklerfællesskab</small><h4>DevIndex</h4><p>Et fællesskab, der forbinder udviklere og samler projekter og ressourcer.</p><a class="about-link" href="https://devindex.org/">Se DevIndex ↗</a></article>
+      <h3 class="about-section-title">Udviklerfællesskab</h3>
+      <article class="about-block"><span class="about-meta">Community</span><h4>DevIndex</h4><p>Jeg er med til at bygge et fællesskab, hvor udviklere kan dele projekter, ressourcer og erfaringer med hinanden.</p><a class="about-link" href="https://devindex.org/">Se DevIndex ↗</a></article>
+      <article class="about-block"><h4>Mine repositories</h4><p>Jeg bruger GitHub til at udvikle, dokumentere og dele mine projekter.</p><a class="about-link" href="https://github.com/rickosde">Se min GitHub ↗</a></article>
     </div>
   </div>
 
 </section>
 <section class="contact-section" id="kontakt" aria-labelledby="kontakt-title">
-<div class="contact-heading"><h2 id="kontakt-title">Kontakt<span>.</span></h2><p>Har du et spørgsmål, et projekt eller en idé? Send mig en mail.</p></div>
+<div class="contact-heading"><h2 id="kontakt-title">Kontakt<span>.</span></h2><p>Har du feedback til mine projekter, en idé til et samarbejde eller bare et spørgsmål? Skriv gerne.</p></div>
 <a class="contact-target" href="mailto:kontakt@rickodevelopment.dk">
 <svg class="contact-arrow" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="trace" d="M75 5 C 180 65 600 0 696 63 S 735 113 725 161"/><path d="M49 10 C 168 83 583 1 674 67 S 720 125 713 164 M680 135 L713 164 L747 128"/><path d="M743 56 L762 36 M762 73 L790 66 M729 39 L734 17"/></svg>
 <div class="contact-mail"><div><small>Send en mail</small><strong>kontakt@rickodevelopment.dk</strong></div><div class="launch" aria-hidden="true"><span>↗</span></div></div>
