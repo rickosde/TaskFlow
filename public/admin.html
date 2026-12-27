@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Ricko Development</title>
+<link rel="icon" href="/rickologo.webp">
+<style>
+:root{color-scheme:dark;--bg:#11151b;--surface:#181e26;--ink:#f4f6f7;--muted:#aeb8c3;--line:#303a45;--lime:#d8f46e;--cyan:#6ee0f6;--violet:#b8adff;font-family:Arial,Helvetica,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,60px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:20px;letter-spacing:-.06em;font-weight:800;display:flex;align-items:center;gap:8px}.brand img{width:42px;height:42px;object-fit:contain}.brand span span{color:var(--cyan)}header a:last-child{font-size:14px;color:var(--muted)}main{padding:55px 0 70px}.tag{color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}h1{font-size:clamp(48px,8vw,95px);letter-spacing:-.085em;line-height:.95;margin:15px 0 18px}h1 span{color:var(--lime)}p{color:var(--muted);line-height:1.55}.intro{max-width:620px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,30px);margin-top:24px}.panel h2{margin:0 0 8px;font-size:25px;letter-spacing:-.04em}.panel p{font-size:14px;margin:6px 0 18px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}.panel label{display:block;font-size:13px;font-weight:700;margin:18px 0 9px}input,textarea{width:100%;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:13px;color:var(--ink);font:inherit;resize:vertical}button,.button{font:inherit;font-weight:700;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);padding:11px 15px;min-height:43px;transition:background .15s}.button.primary,button.primary{background:var(--lime);color:#11151b;border-color:var(--lime)}button:hover,.button:hover{border-color:var(--cyan)}button:disabled{opacity:.35;cursor:not-allowed}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}.order{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}.order li{display:flex;gap:11px;align-items:center;padding:11px;border:1px solid var(--line);background:var(--bg);border-radius:5px}.order .position{color:var(--muted);font-size:12px;min-width:20px}.order .name{flex:1;font-weight:700}.order button{padding:7px;min-height:34px;width:34px}.order li:first-child{border-color:var(--lime)}.order li:first-child .position{color:var(--lime)}.status{min-height:24px;font-size:14px;color:var(--muted);margin:14px 0 0}.status[data-error="true"]{color:#ffb5ab}.status[data-success="true"]{color:var(--lime)}.preview{border-top:1px solid var(--line);padding:22px 0 0;margin-top:20px}.preview strong{font-size:34px;letter-spacing:-.06em;display:block;overflow-wrap:anywhere}.preview p{overflow-wrap:anywhere;margin:10px 0}.preview-projects{display:flex;flex-wrap:wrap;gap:8px}.preview-projects span{padding:8px;border:1px solid var(--line);border-radius:4px;font-size:12px}.preview-projects span:first-child{border-color:var(--lime);color:var(--lime)}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}@media(max-width:750px){.layout{grid-template-columns:1fr}main{padding-top:38px}.brand{font-size:17px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="shell">
+<header><a class="brand" href="/"><img src="/rickologo.webp" alt=""><span>ricko<span>.</span>development</span></a><a href="/">Se forsiden ↗</a></header>
+<main><div class="tag">Ricko Development / Administration</div><h1>Din forside<span>.</span></h1><p class="intro">Redigér indholdet på rickodevelopment.dk og vælg, hvilke projekter og sektioner der skal stå først.</p>
+<section class="panel" id="login"><h2>Adminadgang</h2><p id="login-message">Kontrollerer din konto…</p><div class="actions"><a class="button primary" href="/taskflow/" target="_blank" rel="noopener">Åbn TaskFlow / log ind</a><button type="button" id="verify">Tjek login igen</button></div><p>Log ind med din eksisterende GitHub-konto i TaskFlow, og vend tilbage hertil. Kun ejerens konto kan publicere ændringer.</p></section>
+<form id="editor" hidden>
+<div class="layout"><div>
+<section class="panel"><h2>Forsidens top</h2><p>Overskrift og den korte introduktion.</p><label for="hero_title">Overskrift</label><input id="hero_title" required maxlength="28"><label for="hero_intro">Introduktion</label><textarea id="hero_intro" required rows="4" maxlength="350"></textarea><div class="preview"><div class="tag">Forhåndsvisning</div><strong id="preview-title"></strong><p id="preview-intro"></p><div class="preview-projects" id="preview-projects"></div></div></section>
+<section class="panel"><h2>Om mig og DevIndex</h2><label for="about_intro">Om mig – introduktion</label><textarea id="about_intro" required rows="3" maxlength="400"></textarea><label for="dev_description">DevIndex – beskrivelse</label><textarea id="dev_description" required rows="5" maxlength="600"></textarea></section>
+</div><div>
+<section class="panel"><h2>Projektprioritet</h2><p>Det første projekt får den mest fremtrædende plads i toppen.</p><ol class="order" id="project-order"></ol></section>
+<section class="panel"><h2>Sektionernes rækkefølge</h2><p>Flyt f.eks. DevIndex op over Om mig eller Kontakt.</p><ol class="order" id="section-order"></ol></section>
+</div></div>
+<div class="actions"><button type="submit" class="primary" id="publish">Publicér ændringer</button><button type="button" id="reset">Fortryd ændringer</button><a class="button" href="/" target="_blank" rel="noopener">Åbn forsiden ↗</a></div><p class="status" id="status" role="status" aria-live="polite"></p></form>
+</main><footer>© Ricko Development</footer></div>
+<script src="/portfolio-settings.js"></script>
+<script>
+(() => {
+  const api=RickoPortfolio, el=id=>document.getElementById(id);
+  const fields=['hero_title','hero_intro','about_intro','dev_description'];
+  const labels={devindex:'DevIndex','ricko-ui':'Ricko UI',taskflow:'TaskFlow','om-mig':'Om mig',kontakt:'Kontakt'};
+  let original,draft,checking=false,saving=false;
+  function message(text,error=false,success=false){const status=el('status');status.textContent=text;status.dataset.error=String(error);status.dataset.success=String(success);}
+  function renderOrder(key,id){
+    const list=el(id);list.replaceChildren();
+    draft[key].forEach((value,index)=>{
+      const li=document.createElement('li'),position=document.createElement('span'),name=document.createElement('span');
+      position.className='position';position.textContent=String(index+1).padStart(2,'0');name.className='name';name.textContent=labels[value];li.append(position,name);
+      for(const [delta,symbol] of [[-1,'↑'],[1,'↓']]){
+        const btn=document.createElement('button');btn.type='button';btn.textContent=symbol;btn.disabled=index+delta<0||index+delta>=draft[key].length;btn.setAttribute('aria-label','Flyt '+labels[value]+' '+(delta<0?'op':'ned'));
+        btn.onclick=()=>{[draft[key][index],draft[key][index+delta]]=[draft[key][index+delta],draft[key][index]];renderOrder(key,id);preview();const row=list.children[index+delta];row.querySelector('button:not(:disabled)')?.focus();};li.append(btn);
+      }list.append(li);
+    });
+  }
+  function preview(){
+    el('preview-title').textContent=el('hero_title').value+'.';el('preview-intro').textContent=el('hero_intro').value;
+    el('preview-projects').replaceChildren(...draft.project_order.map(id=>{const s=document.createElement('span');s.textContent=labels[id];return s;}));
+  }
+  function populate(data){original=structuredClone(data);draft=structuredClone(data);fields.forEach(key=>el(key).value=draft[key]);renderOrder('project_order','project-order');renderOrder('section_order','section-order');preview();}
+  async function check(){
+    if(checking||saving)return;checking=true;el('verify').disabled=true;
+    try{
+      const token=api.token();
+      if(!token){el('login-message').textContent='Log ind med din eksisterende TaskFlow-konto.';return;}
+      if(!await api.isAdmin(token)){el('login-message').textContent='Denne konto har ikke adminadgang. Skift til ejerens GitHub-konto i TaskFlow.';return;}
+      populate(await api.read());el('login').hidden=true;el('editor').hidden=false;
+    }catch{el('login-message').textContent='Kunne ikke kontrollere login. Åbn TaskFlow, og prøv igen.';}
+    finally{checking=false;el('verify').disabled=false;}
+  }
+  el('verify').onclick=check;
+  window.addEventListener('storage',()=>{if(el('editor').hidden)check();});
+  window.addEventListener('focus',()=>{if(el('editor').hidden)check();});
+  fields.forEach(key=>el(key).addEventListener('input',preview));
+  el('reset').onclick=()=>{populate(original);message('Ikke-publicerede ændringer er fortrudt.');};
+  el('editor').onsubmit=async event=>{
+    event.preventDefault();if(saving)return;const token=api.token();if(!token){message('Din login-session er udløbet. Åbn TaskFlow i en ny fane og log ind igen.',true);return;}
+    fields.forEach(key=>draft[key]=el(key).value.trim());if(fields.some(key=>!draft[key])){message('Udfyld alle tekstfelter.',true);return;}
+    saving=true;el('publish').disabled=true;message('Publicerer…');
+    try{if(!await api.isAdmin(token))throw new Error('Din konto har ikke adminadgang.');populate(await api.save(draft,token));message('Ændringer er publiceret. Forsiden opdateres ved næste besøg.',false,true);}
+    catch(error){message(error.message||'Kunne ikke publicere.',true);}
+    finally{saving=false;el('publish').disabled=false;}
+  };
+  check();
+})();
+</script>
+</body></html>

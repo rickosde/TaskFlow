@@ -115,6 +115,27 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 @media(max-width:850px){.dev-inner{grid-template-columns:1fr;gap:32px;min-height:auto;padding-top:20px}.dev-copy{grid-row:1}.dev-art{min-height:320px}.dev-logo-stage{width:min(84%,420px)}}
 @media(max-width:425px){.dev-seam{height:100px}.dev-art{min-height:238px}.dev-logo-stage{width:min(86%,300px)}.dev-copy h2{font-size:clamp(50px,14vw,70px)}.dev-copy .dev-description{font-size:15px}.dev-inner{gap:26px;padding-bottom:42px}.dev-cta{padding:13px 15px}}
 @media(prefers-reduced-motion:reduce){.devindex .seam-flash{animation:none!important}.dev-cta:hover{transform:none}}
+
+.hero{padding:clamp(38px,6.3vw,90px) 0 0;text-align:left}
+.hero-top,.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:13px;font-weight:600}
+.hero-ident{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.hero-github{color:var(--cyan)}
+.hero-main{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr);align-items:end;gap:clamp(22px,6vw,90px);padding:clamp(30px,5vw,65px) 0 clamp(32px,5vw,70px)}
+.hero h1{font-size:clamp(85px,15vw,210px);line-height:.84;letter-spacing:-.095em;margin:0;white-space:normal;overflow-wrap:anywhere}
+.hero h1 #hero-name{color:var(--ink);letter-spacing:inherit}.hero h1 .hero-period{color:var(--lime)}
+.hero .intro{margin:0;max-width:38ch;font-size:clamp(17px,2vw,24px);line-height:1.55;padding-bottom:5px}
+.hero-bottom{margin-bottom:20px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.hero-track{height:1px;background:var(--line);flex:1;display:flex;justify-content:space-around;align-items:center}.hero-track i{height:7px;width:7px;background:var(--background);border:1px solid var(--cyan);transform:rotate(45deg)}
+.projects{grid-template-columns:minmax(0,1.28fr) repeat(2,minmax(0,1fr));gap:15px;padding:0 0 clamp(50px,7vw,100px)}
+.project.community{color:#a897f5}.project.task{color:var(--cyan)}.project{height:100%}.project .card{min-height:290px;gap:13px;padding:clamp(17px,2vw,28px);grid-template-columns:minmax(0,1fr) auto;overflow:hidden}.project:first-child .card{border-color:currentColor;background:color-mix(in srgb,currentColor 10%,var(--surface))}
+.project .card h2{font-size:clamp(28px,3.8vw,60px);letter-spacing:-.065em;overflow-wrap:anywhere}.project .card p{font-size:14px}.project .launch{grid-row:3/span 2;grid-column:2;align-self:end;width:42px;height:42px;font-size:23px}
+.project-art{grid-column:1/-1;height:100px;border-bottom:1px solid color-mix(in srgb,currentColor 24%,var(--line));position:relative;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;margin-bottom:8px;gap:7px}
+.project-art img{width:min(190px,78%);height:76px;object-fit:contain;object-position:left center;transition:transform .35s ease}
+.project:hover .project-art img{transform:translateX(6px)}
+.ui-art{display:grid;grid-template-columns:repeat(2,38px);grid-template-rows:repeat(2,29px);align-content:center;justify-content:start;padding-left:9px;gap:7px}.ui-art span{border:1px solid currentColor;border-radius:4px;background:color-mix(in srgb,currentColor 12%,transparent)}.ui-art span:nth-child(2){background:currentColor}.ui-art span:nth-child(3){border-style:dashed}
+.task-art{gap:7px}.task-art>span{display:flex;align-self:center;flex-direction:column;gap:4px;width:35px;height:66px;padding:6px;border:1px solid currentColor;border-radius:4px}.task-art i{display:block;height:9px;border-radius:2px;background:currentColor;opacity:.5}.task-art>span:nth-child(2) i{opacity:.95}
+@media(max-width:850px){.hero-main{grid-template-columns:1fr;gap:27px}.hero h1{font-size:clamp(86px,20vw,180px)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.project:first-child{grid-column:1/-1}.project:first-child .card{min-height:240px}.project .card{min-height:250px}}
+@media(max-width:480px){.projects{grid-template-columns:1fr}.project:first-child{grid-column:auto}.project .card{min-height:218px}.project-art{height:72px}.project .card h2{font-size:38px}.hero h1{font-size:clamp(66px,20vw,106px)}.hero-ident{font-size:10px}.hero-top{gap:9px}}
 </style>
 </head>
 <body>
@@ -125,25 +146,20 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
-<div class="eyebrow"><span class="dot"></span> IT-elev &amp; webudvikler</div>
-<h1 id="name">Ricko<span>.</span></h1>
-<p class="intro">Jeg er IT-elev og webudvikler. Jeg bruger det, jeg lærer, til at bygge <strong>hjemmesider og værktøjer, jeg selv ville bruge.</strong></p>
+<div class="hero-top"><div class="hero-ident"><span class="dot"></span> IT-elev &amp; webudvikler</div><a class="hero-github" href="https://github.com/rickosde">@rickosde ↗</a></div>
+<div class="hero-main"><h1 id="name"><span id="hero-name">Ricko</span><span class="hero-period">.</span></h1><p class="intro" id="hero-intro">Jeg bygger digitale projekter, som jeg selv ville bruge. Fra komponenter og projektstyring til et fællesskab for udviklere.</p></div>
+<div class="hero-bottom"><span>Mine projekter</span><span class="hero-track" aria-hidden="true"><i></i><i></i><i></i></span><span>Udforsk ↓</span></div>
 </section>
 <section class="projects" id="projekter" aria-label="Mine projekter">
-<a class="project ui" href="/ricko-ui/" aria-label="Åbn Ricko UI komponentbibliotek">
-<svg class="arrow" viewBox="0 0 550 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="echo" d="M518 12 C 460 53 375 30 260 65 S 144 133 144 202"/><path d="M528 15 C 467 61 345 25 245 88 S 160 148 158 218 M122 178 L158 218 L198 180"/><path d="M169 68 L154 44 M142 81 L110 74 M185 56 L190 29"/></svg>
-<div class="card"><small>Komponentbibliotek</small><h2>Ricko UI</h2><p>Mit UI-bibliotek med komponenter, kodeeksempler og dokumentation.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
-</a>
-<a class="project task" href="/taskflow" aria-label="Åbn TaskFlow projektstyring">
-<svg class="arrow" viewBox="0 0 550 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="echo" d="M22 16 C 108 64 210 7 314 74 S 423 146 401 202"/><path d="M17 15 C 102 81 207 18 305 88 S 409 160 399 218 M362 178 L399 218 L439 179"/><path d="M388 62 L410 40 M415 79 L440 72 M372 48 L368 25"/></svg>
-<div class="card"><small>Projektstyring</small><h2>TaskFlow</h2><p>Mit værktøj til at holde styr på projekter, opgaver og GitHub.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div>
-</a>
+<a class="project community" data-project="devindex" href="https://devindex.org/"><div class="card"><div class="project-art"><img src="/devindex-logo.png" alt="" width="600" height="271"></div><small>Udviklerfællesskab</small><h2>DevIndex</h2><p>By Devs, For Devs. Et fællesskab for udviklere.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
+<a class="project ui" data-project="ricko-ui" href="/ricko-ui/"><div class="card"><div class="project-art ui-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div><small>Komponentbibliotek</small><h2>Ricko UI</h2><p>Komponenter, kodeeksempler og dokumentation.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
+<a class="project task" data-project="taskflow" href="/taskflow/"><div class="card"><div class="project-art task-art" aria-hidden="true"><span><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i></span></div><small>Projektstyring</small><h2>TaskFlow</h2><p>Hold styr på projekter, opgaver og GitHub.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
 </section>
 
 <section class="about" id="om-mig" aria-labelledby="about-title">
   <div class="about-heading">
     <div><h2 id="about-title">Om mig<span>.</span></h2></div>
-    <div><p>Jeg lærer bedst ved at bygge noget selv. Fra idé til kode, design og en færdig hjemmeside.</p></div>
+    <div><p id="about-intro">Jeg lærer bedst ved at bygge noget selv. Fra idé til kode, design og en færdig hjemmeside.</p></div>
   </div>
   <div class="about-layout">
     <div class="about-column">
@@ -206,13 +222,13 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
       <p class="dev-label">Udviklerfællesskab</p>
       <h2 id="devindex-title">Dev<span>Index.</span></h2>
       <p class="dev-slogan">By Devs, For Devs.</p>
-      <p class="dev-description">Jeg er med til at bygge DevIndex, et fællesskab for udviklere på alle niveauer. Her kan vi dele vores projekter, finde ressourcer, få feedback og blive bedre sammen.</p>
+      <p class="dev-description" id="dev-description">Jeg er med til at bygge DevIndex, et fællesskab for udviklere på alle niveauer. Her kan vi dele vores projekter, finde ressourcer, få feedback og blive bedre sammen.</p>
       <a class="dev-cta" href="https://devindex.org/">Besøg DevIndex <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 </main>
-<footer><span>© Ricko Development</span><a href="https://github.com/rickosde">@rickosde</a></footer>
+<footer><span>© Ricko Development</span><div><a href="/admin.html">Admin</a> · <a href="https://github.com/rickosde">@rickosde</a></div></footer>
 </div>
 
 <script>
@@ -287,6 +303,8 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
   motion.addEventListener?.('change',reset);
 })();
 </script>
+<script src="/portfolio-settings.js"></script>
+<script>RickoPortfolio.read().then(RickoPortfolio.apply).catch(()=>{});</script>
 </body>
 </html>
 
