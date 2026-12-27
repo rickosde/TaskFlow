@@ -209,6 +209,14 @@ header{position:relative;z-index:1}
 @media(max-width:850px){.hero{min-height:500px}.hero-copy{max-width:490px}.hero h1{font-size:clamp(40px,6.6vw,60px)}.hero::after{background:linear-gradient(90deg,rgba(13,20,27,.97),rgba(13,20,27,.83) 35%,rgba(13,20,27,.28) 100%),linear-gradient(0deg,#0d141b 0%,transparent 35%)}}
 @media(max-width:650px){.hero{display:block;min-height:auto;padding:clamp(165px,43vw,270px) 0 35px}.hero::before,.hero::after{height:clamp(215px,55vw,315px);bottom:auto}.hero::before{background-position:center 50%}.hero::after{background:linear-gradient(0deg,#0d141b 0%,rgba(13,20,27,.78) 20%,rgba(13,20,27,.25) 55%,rgba(13,20,27,.12) 100%)}.hero h1{font-size:clamp(37px,9vw,54px);line-height:1.05}.hero-role{font-size:23px;margin-bottom:15px}.hero .intro{font-size:17px;max-width:37ch}.hero-links{margin-top:18px;gap:21px}}
 @media(prefers-reduced-motion:reduce){.hero-links a{transition:none!important}}
+
+.hero::before{background-position:right center}
+.hero::after{pointer-events:auto;background:linear-gradient(90deg,rgba(13,20,27,.08) 0%,rgba(13,20,27,.18) 30%,rgba(13,20,27,.68) 52%,rgba(13,20,27,.96) 76%,#0d141b 100%),linear-gradient(0deg,#0d141b 0%,rgba(13,20,27,.10) 25%,transparent 65%)}
+.hero-copy{width:min(100%,570px);margin-left:auto;max-width:52%;padding:12px 0}
+.hero h1,.hero-role{text-shadow:0 2px 18px #0d141b}
+@media(min-width:1450px){.hero::before{background-position:center 47%}}
+@media(max-width:850px){.hero-copy{max-width:62%}.hero::after{background:linear-gradient(90deg,rgba(13,20,27,.12),rgba(13,20,27,.75) 40%,rgba(13,20,27,.97) 78%,#0d141b),linear-gradient(0deg,#0d141b,transparent 35%)}}
+@media(max-width:650px){.hero{display:flex;min-height:clamp(460px,108vw,560px);padding:56px 0 42px}.hero::before,.hero::after{height:auto;bottom:0}.hero::before{background-position:88% center}.hero::after{background:linear-gradient(90deg,rgba(13,20,27,.45),rgba(13,20,27,.93) 45%,rgba(13,20,27,.96) 100%),linear-gradient(0deg,#0d141b,transparent 40%)}.hero-copy{max-width:100%;margin-left:auto;padding:0}.hero h1{max-width:15ch}.hero .intro{max-width:37ch}}
 </style>
 </head>
 <body>
@@ -394,9 +402,14 @@ header{position:relative;z-index:1}
   update();
 })();
 </script>
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const isBackdrop = event => !event.target.closest('a,button,input,textarea,select,h1,p,span');
+  hero.addEventListener('contextmenu', event => {if (isBackdrop(event)) event.preventDefault();});
+  hero.addEventListener('dragstart', event => {if (isBackdrop(event)) event.preventDefault();});
+})();
+</script>
 </body>
 </html>
-
-
-
-
