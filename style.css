@@ -1,19 +1,19 @@
 :root {
-    --background: #1a1a1a;
-    --surface: #1f1f1f;
-    --surface-raised: #141414;
-    --border: #2d2d2d;
-    --primary: #007acc;
-    --text: #cccccc;
-    --text-secondary: #999999;
+    --background: #14151a;
+    --surface: #191a20;
+    --surface-raised: #16171c;
+    --border: #39393d;
+    --primary: #a9a0ff;
+    --text: #f7f5ed;
+    --text-secondary: #a9a9a8;
     --todo: #858585;
     --progress: #C5A46D;
     --done: #75A68D;
-    --button-purple: #007ACC;
-    --button-blue: #007ACC;
+    --button-purple: #a9a0ff;
+    --button-blue: #a9a0ff;
     --button-green: #3F775F;
     --button-amber: #525252;
-    --button-indigo: #007ACC;
+    --button-indigo: #a9a0ff;
     --button-red: #4c4c4c;
     --button-neutral: #282828;
     color-scheme: dark;
@@ -147,7 +147,7 @@ input::placeholder,textarea::placeholder {
     justify-content: space-between;
     top: 0;
     height: 35px;
-    background: #141414;
+    background: #16171c;
     border-bottom: 1px solid var(--border);
     padding: 0 14px;
     color: #929292;
@@ -171,7 +171,7 @@ input::placeholder,textarea::placeholder {
 #app-section > aside {
     display: flex;
     flex-direction: column;
-    background: #141414;
+    background: #16171c;
     flex: 0 0 clamp(180px, 17vw, 260px);
     position: sticky;
     top: 35px;
@@ -198,11 +198,11 @@ input::placeholder,textarea::placeholder {
 }
 
 .sidebar-label {
-    color: #cccccc;
+    color: #f7f5ed;
     font-size: 11px;
     padding: 5px 12px;
     letter-spacing: .3px;
-    background: #1f1f1f;
+    background: #191a20;
     font-weight: 600;
 }
 
@@ -436,7 +436,7 @@ main > header p,#dashboard-date {
     gap: 8px;
     min-width: 0;
     padding: 10px 12px;
-    background: #1f1f1f;
+    background: #191a20;
     border: 1px solid var(--border);
     border-radius: 0;
     overflow-wrap: anywhere;
@@ -495,7 +495,7 @@ main > header p,#dashboard-date {
 .task-column {
     min-width: 0;
     min-height: clamp(180px, 32vh, 480px);
-    background: #1a1a1a;
+    background: #14151a;
     border: 0;
     border-radius: 0;
     padding: 10px;
@@ -549,7 +549,7 @@ main > header p,#dashboard-date {
     align-items: flex-start;
     gap: 8px;
     padding: 12px;
-    background: #1f1f1f;
+    background: #191a20;
     border: 1px solid #313131;
     border-radius: 2px;
     overflow-wrap: anywhere;
@@ -947,7 +947,7 @@ form button {
     position: sticky;
     top: 0;
     z-index: 5;
-    background: #141414;
+    background: #16171c;
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
 }
@@ -965,7 +965,7 @@ form button {
 .editor-tabs a.active {
     background: var(--background);
     color: white;
-    border-top-color: #007acc;
+    border-top-color: #a9a0ff;
 }
 
 #explorer-projects button {
@@ -987,9 +987,9 @@ form button {
 #login-button, #register-button, #save-project-button,
 #save-task-button, #save-workspace-button, #add-workspace-button,
 #profile-form button[type="submit"], .open-button {
-    background: #007acc;
-    color: white;
-    border-color: #007acc;
+    background: #a9a0ff;
+    color: #14151a;
+    border-color: #a9a0ff;
 }
 
 #login-button:hover, #register-button:hover, #save-project-button:hover,
@@ -1085,7 +1085,7 @@ form button {
 
 #editor-chrome {
     flex: none;
-    background: #141414;
+    background: #16171c;
     border-bottom: 1px solid var(--border);
 }
 
@@ -1103,12 +1103,12 @@ form button {
     max-width: 240px;
     border-top: 2px solid transparent;
     border-right: 1px solid var(--border);
-    background: #1f1f1f;
+    background: #191a20;
 }
 
 .editor-tab.active {
     background: var(--background);
-    border-top-color: #007acc;
+    border-top-color: #a9a0ff;
 }
 
 .editor-tab button, #address-bar button {
@@ -1705,7 +1705,7 @@ main > header h1 { font-size: clamp(22px, 2vw, 29px); font-weight: 650; letter-s
 main > header p { font-size: 13px; }
 .editor-tab.active { border-top-color: var(--primary); }
 .editor-tab { background: #202020; }
-#address-bar { background: #1f1f1f; }
+#address-bar { background: #191a20; }
 button.primary-button, .primary-button { background: #506ba1; border: 1px solid #627fb8; color: #fff; padding: 8px 13px; border-radius: 5px; }
 button.primary-button:hover { background: #5f7bb1; }
 button { border-radius: 4px; }
@@ -1756,7 +1756,7 @@ input, textarea, select { background: #181818; border-color: #373737; border-rad
 .filter-toggle { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; color: var(--text-secondary); }
 .filter-toggle input { margin: 0 !important; accent-color: var(--primary); }
 .task-board { gap: 12px; background: transparent; border: 0; }
-.task-column { border-radius: 7px; background: #1f1f1f; border: 1px solid var(--border); padding: 11px; }
+.task-column { border-radius: 7px; background: #191a20; border: 1px solid var(--border); padding: 11px; }
 .task-card, .task-column li { background: var(--surface); border-radius: 5px; padding: 13px; }
 .column-count { color: var(--text-secondary); font-size: 11px; margin-left: 5px; font-weight: 400; }
 
@@ -1824,7 +1824,7 @@ input, textarea, select { background: #181818; border-color: #373737; border-rad
 .calendar-toolbar h2, .agenda-panel h2 { font-size: 16px; font-weight: 600; text-transform: capitalize; }
 .calendar-toolbar button { font-size: 19px; line-height: 1; min-width: 34px; padding: 7px; }
 .calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.calendar-weekdays { background: #1f1f1f; color: var(--text-secondary); border-top: 1px solid var(--border); }
+.calendar-weekdays { background: #191a20; color: var(--text-secondary); border-top: 1px solid var(--border); }
 .calendar-weekdays span { padding: 9px 4px; text-align: center; font-size: 11px; }
 .calendar-day {
     background: var(--surface);
@@ -1844,7 +1844,7 @@ input, textarea, select { background: #181818; border-color: #373737; border-rad
 .calendar-day.outside { background: #1d1d1d; color: #696969; }
 .calendar-day.today .calendar-date { background: #506ba1; color: white; }
 .calendar-day.selected { box-shadow: inset 0 0 0 2px #94afe4; }
-.calendar-day:hover { background: #2d2d2d; }
+.calendar-day:hover { background: #39393d; }
 .calendar-date { align-self: flex-start; font-size: 12px; min-width: 22px; text-align: center; line-height: 22px; border-radius: 4px; }
 .calendar-events { display: grid; gap: 3px; width: 100%; min-width: 0; }
 .calendar-event { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; background: #2c3c5a; color: #dde7fb; border-left: 2px solid #95b3ec; padding: 3px 4px; border-radius: 3px; }
@@ -1858,7 +1858,7 @@ input, textarea, select { background: #181818; border-color: #373737; border-rad
 .agenda-panel { padding: 15px; }
 .agenda-list { display: grid; gap: 8px; margin: 12px 0; }
 .agenda-heading { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 20px; }
-.agenda-task { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 10px; border-left: 2px solid #95b3ec; background: #1f1f1f; border-radius: 4px; }
+.agenda-task { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 10px; border-left: 2px solid #95b3ec; background: #191a20; border-radius: 4px; }
 .agenda-task.late { border-left-color: #e58e99; }
 .agenda-task.complete { border-left-color: #7ab598; }
 .agenda-task div { min-width: 0; }
@@ -2015,3 +2015,4 @@ input, textarea, select { background: #181818; border-color: #373737; border-rad
 #workspace-github-note { font-size: 12px; color: var(--text-secondary); }
 
 @media (max-width: 760px) { .ghapp-columns { grid-template-columns: minmax(0, 1fr); } .ghapp-actions > .ghapp-field { flex: 1 1 140px; } }
+
