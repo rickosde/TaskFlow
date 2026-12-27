@@ -65,13 +65,28 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 
 @media(max-width:850px){.about-layout{grid-template-columns:1fr}.about-heading{align-items:start;flex-direction:column}.about{padding:50px 0}.education{margin-bottom:24px}}
 @media(max-width:420px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between}.progress-detail{flex-direction:column;gap:3px}.about-heading{margin-bottom:28px}}
+
+.contact-section{border-top:1px solid var(--line);padding:clamp(46px,7vw,100px) 0 70px}
+.contact-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 24px}
+.contact-heading h2{font-size:clamp(50px,9vw,112px);font-weight:800;letter-spacing:-.085em;line-height:.94;margin:0}.contact-heading h2 span{color:var(--violet)}
+.contact-heading p{color:var(--muted);max-width:320px;font-size:15px;line-height:1.55;margin:0}
+.contact-target{display:block;color:var(--lime);position:relative;padding-top:clamp(76px,10vw,145px)}
+.contact-arrow{position:absolute;left:8%;top:-6px;width:84%;height:clamp(85px,12vw,165px);overflow:visible;pointer-events:none;transition:transform .28s}
+.contact-arrow path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.contact-arrow .trace{stroke-width:1.5;stroke-dasharray:3 10;opacity:.5}
+.contact-target:hover .contact-arrow{transform:translateY(7px)}
+.contact-mail{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid currentColor;background:#1f2420;padding:clamp(18px,3vw,38px);transition:background .25s,color .25s;min-width:0}
+.contact-mail strong{font-size:clamp(20px,5.6vw,78px);font-weight:800;letter-spacing:-.065em;overflow-wrap:anywhere;line-height:1.05}.contact-mail small{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.contact-target:hover .contact-mail{background:var(--lime);color:var(--background)}
+.contact-mail .launch{flex-shrink:0}
+@media(max-width:650px){.contact-heading{flex-direction:column;align-items:start}.contact-mail .launch{width:37px;height:37px;font-size:19px}.contact-mail small{font-size:10px}.contact-arrow path{stroke-width:4}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header>
 <a class="brand" href="/">ricko<span>.</span>development</a>
-<nav aria-label="Navigation"><a href="#om-mig">Om mig</a><a href="https://github.com/rickosde">GitHub ↗</a><a href="mailto:kontakt@rickodevelopment.dk">Kontakt ↗</a></nav>
+<nav aria-label="Navigation"><a href="#om-mig">Om mig</a><a href="https://github.com/rickosde">GitHub ↗</a><a href="#kontakt">Kontakt ↗</a></nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
@@ -142,6 +157,12 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
   </div>
 
 </section>
+<section class="contact-section" id="kontakt" aria-labelledby="kontakt-title">
+<div class="contact-heading"><h2 id="kontakt-title">Kontakt<span>.</span></h2><p>Har du et spørgsmål, et projekt eller en idé? Send mig en mail.</p></div>
+<a class="contact-target" href="mailto:kontakt@rickodevelopment.dk">
+<svg class="contact-arrow" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="trace" d="M75 5 C 180 65 600 0 696 63 S 735 113 725 161"/><path d="M49 10 C 168 83 583 1 674 67 S 720 125 713 164 M680 135 L713 164 L747 128"/><path d="M743 56 L762 36 M762 73 L790 66 M729 39 L734 17"/></svg>
+<div class="contact-mail"><div><small>Send en mail</small><strong>kontakt@rickodevelopment.dk</strong></div><div class="launch" aria-hidden="true"><span>↗</span></div></div>
+</a></section>
 </main>
 <footer><span>© Ricko Development</span><a href="https://github.com/rickosde">@rickosde</a></footer>
 </div>
@@ -181,5 +202,6 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </script>
 </body>
 </html>
+
 
 
