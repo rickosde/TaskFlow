@@ -190,6 +190,25 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 .technology-group .skills{display:flex;flex-wrap:wrap;gap:8px 19px;border:0;padding:0;margin:0}
 .technology-group .skills span{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:500;line-height:1.65;color:var(--muted)}
 .previous-experience h4{color:var(--muted)}
+
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(510px,43vw,670px);padding:clamp(65px,8vw,116px) 0}
+.hero::before,.hero::after{content:"";position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none}
+.hero::before{background:#121c27 url('/ricko-setup.webp') center 50%/cover no-repeat;z-index:-2}
+.hero::after{background:linear-gradient(90deg,rgba(13,20,27,.98) 0%,rgba(13,20,27,.92) 23%,rgba(13,20,27,.72) 43%,rgba(13,20,27,.32) 68%,rgba(13,20,27,.20) 100%),linear-gradient(0deg,#0d141b 0%,rgba(13,20,27,.16) 26%,transparent 60%);z-index:-1}
+body{overflow-x:clip}
+.hero-main{display:block;width:100%;padding:0}
+.hero-copy{max-width:570px;position:relative}
+.hero h1{font-size:clamp(45px,5.6vw,78px);line-height:1.04;letter-spacing:-.043em;font-weight:600;margin:0 0 15px}
+.hero-role{font-size:clamp(22px,2.4vw,32px);margin:0 0 20px}
+.hero .intro{color:#e2e8eb;font-size:clamp(17px,1.7vw,21px);line-height:1.55;max-width:38ch;text-shadow:0 1px 5px #0d141b}
+.hero-links{margin-top:30px;gap:25px;align-items:center}
+.hero-links a{font-size:16px;line-height:1.2;color:var(--cyan);display:inline-flex;align-items:center;gap:7px;padding:12px 0;border-bottom:1px solid #2ed6ee70;transition:color .18s,border-color .18s}
+.hero-links a:hover{color:#fff;border-color:#fff}
+header{position:relative;z-index:1}
+@media(min-width:1450px){.hero::before{background-position:center 47%}}
+@media(max-width:850px){.hero{min-height:500px}.hero-copy{max-width:490px}.hero h1{font-size:clamp(40px,6.6vw,60px)}.hero::after{background:linear-gradient(90deg,rgba(13,20,27,.97),rgba(13,20,27,.83) 35%,rgba(13,20,27,.28) 100%),linear-gradient(0deg,#0d141b 0%,transparent 35%)}}
+@media(max-width:650px){.hero{display:block;min-height:auto;padding:clamp(165px,43vw,270px) 0 35px}.hero::before,.hero::after{height:clamp(215px,55vw,315px);bottom:auto}.hero::before{background-position:center 50%}.hero::after{background:linear-gradient(0deg,#0d141b 0%,rgba(13,20,27,.78) 20%,rgba(13,20,27,.25) 55%,rgba(13,20,27,.12) 100%)}.hero h1{font-size:clamp(37px,9vw,54px);line-height:1.05}.hero-role{font-size:23px;margin-bottom:15px}.hero .intro{font-size:17px;max-width:37ch}.hero-links{margin-top:18px;gap:21px}}
+@media(prefers-reduced-motion:reduce){.hero-links a{transition:none!important}}
 </style>
 </head>
 <body>
@@ -200,7 +219,7 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
-<div class="hero-main"><div class="hero-copy"><h1 id="name">Hej, jeg er <span id="hero-name">Ricko</span><span class="hero-period">.</span></h1><p class="hero-role">IT-elev og webudvikler.</p><p class="intro" id="hero-intro">Jeg bygger digitale projekter, som jeg selv ville bruge. Fra komponenter og projektstyring til et fællesskab for udviklere.</p><div class="hero-links"><a href="#projekter">Se mine projekter <span aria-hidden="true">↓</span></a><a href="https://github.com/rickosde">GitHub <span aria-hidden="true">↗</span></a></div></div><figure class="hero-photo"><img src="/workspace-illustration.jpg" alt="Illustration af et arbejdsbord med en skærm, tastatur og kode" width="1536" height="1024" fetchpriority="high"><figcaption>Illustration af et udviklerarbejdsbord</figcaption></figure></div>
+<div class="hero-main"><div class="hero-copy"><h1 id="name">Hej, jeg er <span id="hero-name">Ricko</span><span class="hero-period">.</span></h1><p class="hero-role">IT-elev og webudvikler.</p><p class="intro" id="hero-intro">Jeg bygger digitale projekter, som jeg selv ville bruge. Fra komponenter og projektstyring til et fællesskab for udviklere.</p><div class="hero-links"><a href="#projekter">Se mine projekter <span aria-hidden="true">↓</span></a><a href="https://github.com/rickosde">GitHub <span aria-hidden="true">↗</span></a></div></div></div>
 </section>
 <section class="projects" id="projekter" aria-labelledby="projects-title">
 <h2 class="section-title" id="projects-title">Mine projekter</h2>
