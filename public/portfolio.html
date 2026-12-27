@@ -136,6 +136,45 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 .task-art{gap:7px}.task-art>span{display:flex;align-self:center;flex-direction:column;gap:4px;width:35px;height:66px;padding:6px;border:1px solid currentColor;border-radius:4px}.task-art i{display:block;height:9px;border-radius:2px;background:currentColor;opacity:.5}.task-art>span:nth-child(2) i{opacity:.95}
 @media(max-width:850px){.hero-main{grid-template-columns:1fr;gap:27px}.hero h1{font-size:clamp(86px,20vw,180px)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.project:first-child{grid-column:1/-1}.project:first-child .card{min-height:240px}.project .card{min-height:250px}}
 @media(max-width:480px){.projects{grid-template-columns:1fr}.project:first-child{grid-column:auto}.project .card{min-height:218px}.project-art{height:72px}.project .card h2{font-size:38px}.hero h1{font-size:clamp(66px,20vw,106px)}.hero-ident{font-size:10px}.hero-top{gap:9px}}
+
+:root{--background:#0d141b;--surface:#141d25;--ink:#f6f1e8;--muted:#b4bdc4;--cyan:#2ed6ee;--lime:#2ed6ee;--violet:#a897f5;--line:#3a4651;--gutter:clamp(20px,5vw,70px);font-family:Georgia,"Times New Roman",serif}
+.shell{max-width:1220px}
+header{padding:22px 0 20px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:400;letter-spacing:-.02em;gap:7px}.brand img{width:37px;height:37px}
+header nav{font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:400;gap:25px}header nav a{color:var(--ink)}
+.hero{padding:clamp(32px,5vw,66px) 0}
+.hero-main{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(26px,5vw,70px);padding:0}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.3vw,69px);font-weight:600;line-height:1.04;letter-spacing:-.048em;margin:0 0 16px;white-space:normal;overflow-wrap:anywhere}
+.hero h1 #hero-name{color:var(--ink)}.hero h1 .hero-period{color:var(--ink)}
+.hero-role{font-size:clamp(22px,2.7vw,34px);line-height:1.2;margin:0 0 19px;color:var(--ink)}
+.hero .intro{font-size:clamp(17px,1.7vw,21px);line-height:1.55;color:var(--ink);margin:0;max-width:38ch}
+.hero-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:27px;font-size:16px;color:var(--cyan)}.hero-links a{border-bottom:1px solid transparent;padding-bottom:5px}.hero-links a:hover{border-color:var(--cyan)}
+.hero-photo{margin:0;min-width:0}.hero-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.hero-photo figcaption{font-size:11px;color:var(--muted);margin-top:7px;font-family:Arial,Helvetica,sans-serif}
+.projects{display:flex;flex-direction:column;gap:0;padding:28px 0 42px;border-top:1px solid var(--line)}
+.section-title,.about-heading h2,.contact-heading h2{font-size:clamp(31px,4vw,47px);font-weight:600;line-height:1.1;letter-spacing:-.035em;margin:0 0 24px}
+.project{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:clamp(24px,4vw,58px);height:auto;padding:17px 0;color:var(--cyan)!important;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}.project:hover,.project:focus-visible{transform:none}
+.project-shot{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:8px;aspect-ratio:2.08/1;background:var(--surface)}.project:first-of-type .project-shot{aspect-ratio:1.75/1}
+.project-shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;transition:transform .35s ease}
+.project:hover .project-shot img{transform:scale(1.025)}
+.project-copy{min-width:0;padding:12px 0}.project-copy h3{margin:0 0 10px;font-size:clamp(28px,3.8vw,48px);font-weight:600;letter-spacing:-.035em;color:var(--ink);line-height:1.06}
+.project-copy p{font-size:clamp(17px,1.75vw,21px);line-height:1.5;color:var(--muted);max-width:40ch;margin:0 0 18px}
+.project-link{font-size:17px;font-weight:500;display:inline-flex;gap:8px;align-items:center}.project-link span{transition:transform .2s}.project:hover .project-link span{transform:translate(4px,-3px)}
+.about{padding:35px 0 48px}.about-heading{grid-template-columns:1fr;gap:6px;margin-bottom:32px}.about-heading h2{margin-bottom:0}.about-heading p{max-width:65ch;color:var(--muted);font-size:18px}
+.about-layout{gap:clamp(28px,5vw,65px);grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+.about-column+ .about-column{padding-left:clamp(24px,4vw,46px);border-left:1px solid var(--line)}
+.education{margin:0}.timeline{padding-left:29px}.timeline::before{background:#386b76;top:10px;bottom:20px;left:6px}.milestone{padding-bottom:36px}.milestone::before{width:10px;height:10px;left:-27px;top:5px;border-color:var(--cyan)}.milestone.is-active::before,.milestone.is-done::before{background:var(--cyan);border-color:var(--cyan);box-shadow:none}
+.milestone time{font:13px/1.5 Arial,Helvetica,sans-serif;color:var(--muted)}.milestone h5{font-size:23px;letter-spacing:-.025em;font-weight:600;line-height:1.25;color:var(--ink);margin:7px 0}.milestone>p{font-size:16px;line-height:1.5;margin:6px 0 0}.milestone .status{font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0;text-transform:none;color:var(--cyan)}
+.progress-box{border:0;border-radius:0;background:transparent;padding:12px 0 0}.progress-heading{font-family:Arial,Helvetica,sans-serif}.progress-heading strong{font-size:27px}.education-progress{height:5px}.education-progress::-webkit-progress-value{background:var(--cyan)}.progress-detail{font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+.workbench-title{font-size:29px;margin:0 0 16px;font-weight:600;letter-spacing:-.035em}.about-copy{font-size:17px;line-height:1.6;margin:0 0 15px}.about-copy:last-of-type{margin-bottom:24px}.about-section-title{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.07em;margin-bottom:12px}
+.skills{gap:10px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:12px 0 26px}.skills span{font-size:16px;border:0;border-radius:0;padding:0;background:transparent}.about-block{padding:14px 0;border:0}.about-block:last-child{border:0}.about-block h4{font-size:22px;font-weight:600}.about-block p{font-size:16px}.about-link{font-size:16px;font-weight:400}
+.contact-section{padding:35px 0 45px}.contact-heading{grid-template-columns:1fr;gap:0;margin-bottom:18px}.contact-heading h2{margin-bottom:8px}.contact-heading p{font-size:17px;max-width:65ch}
+.contact-target{padding-top:0}.contact-arrow{display:none}.contact-mail{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;background:transparent;color:var(--cyan);gap:10px}.contact-mail small{display:none}.contact-mail strong{font-size:clamp(19px,4vw,39px);font-weight:400;letter-spacing:-.03em}.contact-mail .launch{width:38px;height:38px;font-size:23px}.contact-target:hover .contact-mail{background:transparent;color:var(--ink)}
+.devindex{font-family:Arial,Helvetica,sans-serif}.dev-copy h2{font-size:clamp(45px,7vw,83px)}.dev-inner{min-height:360px}.dev-art{min-height:240px}
+footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
+@media(max-width:850px){.hero-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}.hero h1{font-size:clamp(33px,5.8vw,55px)}.about-layout{grid-template-columns:1fr;gap:35px}.about-column+ .about-column{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.dev-inner{min-height:auto}}
+@media(max-width:650px){header{flex-wrap:wrap;gap:12px}.brand{font-size:21px}.brand img{width:31px;height:31px}header nav{gap:16px;flex-wrap:wrap;font-size:14px}.hero{padding:34px 0}.hero-main{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(36px,9vw,54px);margin:0 0 13px}.hero-role{font-size:24px}.hero-photo{max-width:100%}.project{grid-template-columns:1fr;gap:7px;padding:17px 0}.project-copy{padding:8px 0}.project-copy h3{font-size:31px}.project-copy p{font-size:17px}.project-shot,.project:first-of-type .project-shot{aspect-ratio:1.85/1}.project-link{font-size:16px}.section-title,.about-heading h2,.contact-heading h2{font-size:33px}.contact-mail .launch{width:33px;height:33px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.project-shot img,.project-link span{transition:none!important}.project:hover .project-shot img,.project:hover .project-link span{transform:none!important}}
 </style>
 </head>
 <body>
@@ -146,31 +185,34 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
-<div class="hero-top"><div class="hero-ident"><span class="dot"></span> IT-elev &amp; webudvikler</div><a class="hero-github" href="https://github.com/rickosde">@rickosde ↗</a></div>
-<div class="hero-main"><h1 id="name"><span id="hero-name">Ricko</span><span class="hero-period">.</span></h1><p class="intro" id="hero-intro">Jeg bygger digitale projekter, som jeg selv ville bruge. Fra komponenter og projektstyring til et fællesskab for udviklere.</p></div>
-<div class="hero-bottom"><span>Mine projekter</span><span class="hero-track" aria-hidden="true"><i></i><i></i><i></i></span><span>Udforsk ↓</span></div>
+<div class="hero-main"><div class="hero-copy"><h1 id="name">Hej, jeg er <span id="hero-name">Ricko</span><span class="hero-period">.</span></h1><p class="hero-role">IT-elev og webudvikler.</p><p class="intro" id="hero-intro">Jeg bygger digitale projekter, som jeg selv ville bruge. Fra komponenter og projektstyring til et fællesskab for udviklere.</p><div class="hero-links"><a href="#projekter">Se mine projekter <span aria-hidden="true">↓</span></a><a href="https://github.com/rickosde">GitHub <span aria-hidden="true">↗</span></a></div></div><figure class="hero-photo"><img src="/workspace-illustration.jpg" alt="Illustration af et arbejdsbord med en skærm, tastatur og kode" width="1536" height="1024" fetchpriority="high"><figcaption>Illustration af et udviklerarbejdsbord</figcaption></figure></div>
 </section>
-<section class="projects" id="projekter" aria-label="Mine projekter">
-<a class="project community" data-project="devindex" href="https://devindex.org/"><div class="card"><div class="project-art"><img src="/devindex-logo.png" alt="" width="600" height="271"></div><small>Udviklerfællesskab</small><h2>DevIndex</h2><p>By Devs, For Devs. Et fællesskab for udviklere.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
-<a class="project ui" data-project="ricko-ui" href="/ricko-ui/"><div class="card"><div class="project-art ui-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div><small>Komponentbibliotek</small><h2>Ricko UI</h2><p>Komponenter, kodeeksempler og dokumentation.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
-<a class="project task" data-project="taskflow" href="/taskflow"><div class="card"><div class="project-art task-art" aria-hidden="true"><span><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i></span></div><small>Projektstyring</small><h2>TaskFlow</h2><p>Hold styr på projekter, opgaver og GitHub.</p><div class="launch" aria-hidden="true"><span>↗</span></div></div></a>
+<section class="projects" id="projekter" aria-labelledby="projects-title">
+<h2 class="section-title" id="projects-title">Mine projekter</h2>
+<a class="project community" data-project="devindex" href="https://devindex.org/"><div class="project-shot"><img src="/preview-devindex.jpg" alt="DevIndex-forsiden" width="1348" height="926" loading="lazy"></div><div class="project-copy"><h3>DevIndex</h3><p>Et fællesskab for udviklere, hvor vi deler projekter, giver feedback og hjælper hinanden med at blive bedre.</p><span class="project-link">Besøg DevIndex <span aria-hidden="true">↗</span></span></div></a>
+<a class="project ui" data-project="ricko-ui" href="/ricko-ui/"><div class="project-shot"><img src="/preview-rickoui.jpg" alt="Ricko UI-dokumentation med et interaktivt knapeksempel" width="1348" height="926" loading="lazy"></div><div class="project-copy"><h3>Ricko UI</h3><p>Mit eget UI-bibliotek med genanvendelige komponenter, kodeeksempler og dokumentation i ren HTML, CSS og JavaScript.</p><span class="project-link">Åbn biblioteket <span aria-hidden="true">↗</span></span></div></a>
+<a class="project task" data-project="taskflow" href="/taskflow"><div class="project-shot"><img src="/preview-taskflow.jpg" alt="TaskFlow-dashboard med demonstrationsdata" width="1091" height="631" loading="lazy"></div><div class="project-copy"><h3>TaskFlow</h3><p>Et projektstyringsværktøj, der begyndte som et skoleprojekt. Saml opgaver, teams og GitHub på ét sted.</p><span class="project-link">Åbn TaskFlow <span aria-hidden="true">↗</span></span></div></a>
 </section>
 
 <section class="about" id="om-mig" aria-labelledby="about-title">
   <div class="about-heading">
-    <div><h2 id="about-title">Om mig<span>.</span></h2></div>
+    <div><h2 id="about-title">Min udviklerrejse</h2></div>
     <div><p id="about-intro">Jeg lærer bedst ved at bygge noget selv. Fra idé til kode, design og en færdig hjemmeside.</p></div>
   </div>
   <div class="about-layout">
     <div class="about-column">
-      <h3 class="about-section-title">Uddannelse</h3>
-      <div class="education" data-start="2026-08-03" data-next="2027-01-06">
-        <h4>IT – Netværk og Design</h4>
-        <p>Syddansk Erhvervsskole. Jeg arbejder med IT, netværk, design og programmering som en del af min uddannelse.</p>
+      
+      <div class="education" data-start="2026-08-03" data-next="2027-01-06" data-power-start="2025-10-01">
         <div class="timeline">
+          <div class="milestone is-done" id="power-milestone">
+            <time datetime="2025-10-01">1. oktober 2025</time>
+            <h5>Ansat hos POWER</h5>
+            <p>Ungarbejder. Jeg lærer at tage ansvar, samarbejde og hjælpe kunder med teknologi.</p>
+            <span class="status" id="power-elapsed">Siden 1. oktober 2025</span>
+          </div>
           <div class="milestone is-active" id="gf1-milestone">
             <time id="gf1-date" datetime="2026-08-03">3. august 2026</time>
-            <h5>Grundforløb 1 (GF1)</h5>
+            <h5>IT – Netværk og Design · GF1</h5><p>Syddansk Erhvervsskole</p>
             <span class="status" id="gf1-status">I gang</span>
             <div class="progress-box">
               <div class="progress-heading"><span>Frem mod GF2</span><strong id="education-percent">–</strong></div>
@@ -186,16 +228,9 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
           </div>
         </div>
       </div>
-      <h3 class="about-section-title">Erhvervserfaring</h3>
-      <article class="about-block">
-        <span class="about-meta">Fritidsjob</span>
-        <h4>POWER</h4>
-        <small>Ungarbejder</small>
-        <p>Ved siden af min uddannelse arbejder jeg hos POWER. Her lærer jeg at tage ansvar, samarbejde og hjælpe kunder med teknologi.</p>
-      </article>
     </div>
     <div class="about-column">
-      <h3 class="about-section-title">Min tilgang til udvikling</h3>
+      <h3 class="workbench-title">Mit arbejdsbord</h3>
       <p class="about-copy">Jeg hedder Ricko, og jeg læser <strong>IT – Netværk og Design</strong>. Når jeg ikke er i skole, arbejder jeg med mine egne webprojekter. Jeg går op i, at en hjemmeside både ser ordentlig ud og fungerer i praksis.</p>
       <p class="about-copy">TaskFlow begyndte som et skoleprojekt, og med Ricko UI bygger jeg komponenter, som andre udviklere kan bruge direkte i deres egne projekter. Jeg kan godt lide at tage en idé og gøre den til noget, der faktisk kan bruges.</p>
       <h3 class="about-section-title">Det arbejder jeg med</h3>
@@ -207,7 +242,7 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 
 </section>
 <section class="contact-section" id="kontakt" aria-labelledby="kontakt-title">
-<div class="contact-heading"><h2 id="kontakt-title">Kontakt<span>.</span></h2><p>Har du feedback til mine projekter, en idé til et samarbejde eller bare et spørgsmål? Skriv gerne.</p></div>
+<div class="contact-heading"><h2 id="kontakt-title">Kontakt</h2><p>Har du feedback til mine projekter, en idé til et samarbejde eller bare et spørgsmål? Skriv gerne.</p></div>
 <a class="contact-target" href="mailto:kontakt@rickodevelopment.dk">
 <svg class="contact-arrow" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="trace" d="M75 5 C 180 65 600 0 696 63 S 735 113 725 161"/><path d="M49 10 C 168 83 583 1 674 67 S 720 125 713 164 M680 135 L713 164 L747 128"/><path d="M743 56 L762 36 M762 73 L790 66 M729 39 L734 17"/></svg>
 <div class="contact-mail"><div><small>Send en mail</small><strong>kontakt@rickodevelopment.dk</strong></div><div class="launch" aria-hidden="true"><span>↗</span></div></div>
@@ -237,11 +272,14 @@ footer{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
   const day = 86400000;
   const start = Date.parse(section.dataset.start + 'T00:00:00Z');
   const next = Date.parse(section.dataset.next + 'T00:00:00Z');
+  const powerStart = Date.parse(section.dataset.powerStart + 'T00:00:00Z');
   const copenhagenDate = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'});
   const el = id => document.getElementById(id);
   function updateTimeline() {
     const parts = Object.fromEntries(copenhagenDate.formatToParts(new Date()).map(part => [part.type,part.value]));
     const today = Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day));
+    const powerDays = Math.max(0,Math.floor((today-powerStart)/day));
+    el('power-elapsed').textContent = powerDays.toLocaleString('da-DK') + (powerDays === 1 ? ' dag hos POWER' : ' dage hos POWER');
     const total = Math.round((next-start)/day);
     const elapsed = Math.max(0,Math.min(total,Math.floor((today-start)/day)));
     const remaining = Math.max(0,Math.ceil((next-today)/day));
