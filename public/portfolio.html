@@ -182,6 +182,14 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 .back-to-top[hidden]{display:none}
 @media(max-width:650px){.back-to-top{right:15px;bottom:15px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none!important}}
+
+.technology-groups{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 26px}
+.technology-group{padding:15px 0 14px}
+.technology-group+.technology-group{border-top:1px solid var(--line)}
+.technology-group h4{font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:600;line-height:1.35;margin:0 0 11px;color:var(--ink)}
+.technology-group .skills{display:flex;flex-wrap:wrap;gap:8px 19px;border:0;padding:0;margin:0}
+.technology-group .skills span{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:500;line-height:1.65;color:var(--muted)}
+.previous-experience h4{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -241,7 +249,11 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
       <p class="about-copy">Jeg hedder Ricko, og jeg læser <strong>IT – Netværk og Design</strong>. Når jeg ikke er i skole, arbejder jeg med mine egne webprojekter. Jeg går op i, at en hjemmeside både ser ordentlig ud og fungerer i praksis.</p>
       <p class="about-copy">TaskFlow begyndte som et skoleprojekt, og med RickoUI bygger jeg komponenter, som andre udviklere kan bruge direkte i deres egne projekter. Jeg kan godt lide at tage en idé og gøre den til noget, der faktisk kan bruges.</p>
       <h3 class="about-section-title">Det arbejder jeg med</h3>
-      <div class="skills" aria-label="Teknologier"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>Supabase</span><span>Responsive UI</span><span>Netværk</span></div>
+      <div class="technology-groups" aria-label="Teknologier og tidligere erfaring">
+        <div class="technology-group"><h4>Webudvikling</h4><div class="skills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>npm</span><span>Supabase</span><span>Responsive UI</span></div></div>
+        <div class="technology-group"><h4>Udvikling &amp; infrastruktur</h4><div class="skills"><span>Git</span><span>GitHub</span><span>Linux</span><span>Ubuntu</span><span>SSH</span><span>Netværk</span></div></div>
+        <div class="technology-group previous-experience"><h4>Tidligere erfaring · FiveM</h4><div class="skills"><span>FiveM</span><span>QBCore</span><span>ESX</span><span>vRP</span><span>Lua</span></div></div>
+      </div>
       <h3 class="about-section-title">GitHub</h3>
       <article class="about-block"><h4>Mine repositories</h4><p>Jeg bruger GitHub til at udvikle, dokumentere og dele mine projekter.</p><a class="about-link" href="https://github.com/rickosde">Se min GitHub ↗</a></article>
     </div>
