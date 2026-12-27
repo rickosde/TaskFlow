@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ricko Development — Ricko, IT-elev og webudvikler</title>
-<meta name="description" content="Jeg hedder Ricko, læser IT – Netværk og Design og udvikler Ricko UI, TaskFlow og andre webprojekter.">
+<meta name="description" content="Jeg hedder Ricko, læser IT – Netværk og Design og udvikler RickoUI, TaskFlow og andre webprojekter.">
 <meta name="theme-color" content="#11151b">
 <link rel="icon" type="image/webp" href="/rickologo.webp">
 <script>
@@ -175,6 +175,13 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 @media(max-width:850px){.hero-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}.hero h1{font-size:clamp(33px,5.8vw,55px)}.about-layout{grid-template-columns:1fr;gap:35px}.about-column+ .about-column{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.dev-inner{min-height:auto}}
 @media(max-width:650px){header{flex-wrap:wrap;gap:12px}.brand{font-size:21px}.brand img{width:31px;height:31px}header nav{gap:16px;flex-wrap:wrap;font-size:14px}.hero{padding:34px 0}.hero-main{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(36px,9vw,54px);margin:0 0 13px}.hero-role{font-size:24px}.hero-photo{max-width:100%}.project{grid-template-columns:1fr;gap:7px;padding:17px 0}.project-copy{padding:8px 0}.project-copy h3{font-size:31px}.project-copy p{font-size:17px}.project-shot,.project:first-of-type .project-shot{aspect-ratio:1.85/1}.project-link{font-size:16px}.section-title,.about-heading h2,.contact-heading h2{font-size:33px}.contact-mail .launch{width:33px;height:33px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.project-shot img,.project-link span{transition:none!important}.project:hover .project-shot img,.project:hover .project-link span{transform:none!important}}
+
+.back-to-top{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:20;width:49px;height:49px;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:50%;background:var(--background);color:var(--cyan);cursor:pointer;font:24px/1 Arial,Helvetica,sans-serif;box-shadow:0 6px 22px #0005;transition:opacity .2s,transform .2s,background .2s,color .2s}
+.back-to-top:hover{background:var(--cyan);color:var(--background);transform:translateY(-3px)}
+.back-to-top:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.back-to-top[hidden]{display:none}
+@media(max-width:650px){.back-to-top{right:15px;bottom:15px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none!important}}
 </style>
 </head>
 <body>
@@ -190,7 +197,7 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 <section class="projects" id="projekter" aria-labelledby="projects-title">
 <h2 class="section-title" id="projects-title">Mine projekter</h2>
 <a class="project community" data-project="devindex" href="https://devindex.org/"><div class="project-shot"><img src="/preview-devindex.jpg" alt="DevIndex-forsiden" width="1348" height="926" loading="lazy"></div><div class="project-copy"><h3>DevIndex</h3><p>Et fællesskab for udviklere, hvor vi deler projekter, giver feedback og hjælper hinanden med at blive bedre.</p><span class="project-link">Besøg DevIndex <span aria-hidden="true">↗</span></span></div></a>
-<a class="project ui" data-project="ricko-ui" href="/ricko-ui/"><div class="project-shot"><img src="/preview-rickoui.jpg" alt="Ricko UI-dokumentation med et interaktivt knapeksempel" width="1348" height="926" loading="lazy"></div><div class="project-copy"><h3>Ricko UI</h3><p>Mit eget UI-bibliotek med genanvendelige komponenter, kodeeksempler og dokumentation i ren HTML, CSS og JavaScript.</p><span class="project-link">Åbn biblioteket <span aria-hidden="true">↗</span></span></div></a>
+<a class="project ui" data-project="ricko-ui" href="/ricko-ui/"><div class="project-shot"><img src="/preview-rickoui.jpg" alt="RickoUI-dokumentation med et interaktivt knapeksempel" width="1348" height="926" loading="lazy"></div><div class="project-copy"><h3>RickoUI</h3><p>Mit eget UI-bibliotek med genanvendelige komponenter, kodeeksempler og dokumentation i ren HTML, CSS og JavaScript.</p><span class="project-link">Åbn biblioteket <span aria-hidden="true">↗</span></span></div></a>
 <a class="project task" data-project="taskflow" href="/taskflow"><div class="project-shot"><img src="/preview-taskflow.jpg" alt="TaskFlow-dashboard med demonstrationsdata" width="1091" height="631" loading="lazy"></div><div class="project-copy"><h3>TaskFlow</h3><p>Et projektstyringsværktøj, der begyndte som et skoleprojekt. Saml opgaver, teams og GitHub på ét sted.</p><span class="project-link">Åbn TaskFlow <span aria-hidden="true">↗</span></span></div></a>
 </section>
 
@@ -232,7 +239,7 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
     <div class="about-column">
       <h3 class="workbench-title">Mit arbejdsbord</h3>
       <p class="about-copy">Jeg hedder Ricko, og jeg læser <strong>IT – Netværk og Design</strong>. Når jeg ikke er i skole, arbejder jeg med mine egne webprojekter. Jeg går op i, at en hjemmeside både ser ordentlig ud og fungerer i praksis.</p>
-      <p class="about-copy">TaskFlow begyndte som et skoleprojekt, og med Ricko UI bygger jeg komponenter, som andre udviklere kan bruge direkte i deres egne projekter. Jeg kan godt lide at tage en idé og gøre den til noget, der faktisk kan bruges.</p>
+      <p class="about-copy">TaskFlow begyndte som et skoleprojekt, og med RickoUI bygger jeg komponenter, som andre udviklere kan bruge direkte i deres egne projekter. Jeg kan godt lide at tage en idé og gøre den til noget, der faktisk kan bruges.</p>
       <h3 class="about-section-title">Det arbejder jeg med</h3>
       <div class="skills" aria-label="Teknologier"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>Supabase</span><span>Responsive UI</span><span>Netværk</span></div>
       <h3 class="about-section-title">GitHub</h3>
@@ -343,6 +350,19 @@ footer{font-family:Arial,Helvetica,sans-serif;font-size:12px}
 </script>
 <script src="/portfolio-settings.js"></script>
 <script>RickoPortfolio.read().then(RickoPortfolio.apply).catch(()=>{});</script>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Tilbage til toppen" title="Tilbage til toppen" hidden><span aria-hidden="true">↑</span></button>
+<script>
+(() => {
+  const button = document.getElementById('back-to-top');
+  const update = () => {button.hidden = window.scrollY < 320;};
+  button.addEventListener('click', () => {
+    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('pageshow',update);
+  update();
+})();
+</script>
 </body>
 </html>
 

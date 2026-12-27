@@ -30,7 +30,7 @@
 (() => {
   const api=RickoPortfolio, el=id=>document.getElementById(id);
   const fields=['hero_title','hero_intro','about_intro','dev_description'];
-  const labels={devindex:'DevIndex','ricko-ui':'Ricko UI',taskflow:'TaskFlow','om-mig':'Om mig',kontakt:'Kontakt'};
+  const labels={devindex:'DevIndex','ricko-ui':'RickoUI',taskflow:'TaskFlow','om-mig':'Om mig',kontakt:'Kontakt'};
   let original,draft,checking=false,saving=false;
   function message(text,error=false,success=false){const status=el('status');status.textContent=text;status.dataset.error=String(error);status.dataset.success=String(success);}
   function renderOrder(key,id){
