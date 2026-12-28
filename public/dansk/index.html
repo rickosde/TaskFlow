@@ -133,6 +133,7 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
 @media(max-width:550px){.video-stage{min-height:320px}}
 @media print{#video{display:none!important}}
 
+.video-settings [hidden]{display:none!important}
 </style>
 
 </head>
@@ -160,7 +161,7 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
 <section id="video" data-page>
 <div class="breadcrumb">Dansk / Videokursus</div>
 <h1>Lær med video og lyd.</h1>
-<p class="lead">Se de otte visuelle lektioner i rækkefølge. De gennemgår hele pensum på siden med dansk oplæsning, illustrationer og små spørgsmål bagefter. Du kan pause, gentage og ændre tempoet.</p>
+<p class="lead">Se de otte visuelle lektioner i rækkefølge. De gennemgår hele pensum på siden med dansk tale, illustrationer og små spørgsmål bagefter. Du kan pause, gentage og ændre tempoet.</p>
 <div class="video-summary"><div class="rk-progress"><div><label for="video-progress">Gennemførte videolektioner</label><span id="video-progress-label">0 / 8</span></div><progress id="video-progress" max="8" value="0">0 / 8</progress></div><span class="muted small">Ca. 15 minutters oplæsning i normalt tempo</span></div>
 <div class="video-course">
   <div class="video-main">
@@ -184,7 +185,7 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
         <button id="video-fullscreen" class="rk-button rk-button-outline" type="button" aria-label="Fuld skærm">⛶</button>
       </div>
     </div>
-    <div class="video-settings"><p id="voice-status" role="status">Oplæsningen bruger din browsers danske stemme, når den er tilgængelig.</p><label for="video-voice">Dansk stemme</label><select id="video-voice" aria-describedby="voice-status"><option value="">Automatisk</option></select></div>
+    <div class="video-settings"><p id="voice-status" role="status">Forudindspillet dansk fortællerstemme på 4 dele. Eventuelle resterende dele bruger enhedens oplæsning.</p><label for="video-voice">Dansk stemme</label><select id="video-voice" aria-describedby="voice-status"><option value="">Automatisk</option></select></div>
     <details class="video-transcript"><summary>Læs eller kopiér hele lektionens manuskript</summary><div id="video-transcript"></div></details>
     <div class="practice video-exercise"><h3>Kan du huske det?</h3><p id="video-quiz-q"></p><details id="video-quiz-details"><summary>Vis svar</summary><p id="video-quiz-a"></p></details><div class="rk-button-row"><button id="video-done" class="rk-button" type="button">Markér lektion som gennemført</button><a id="video-read" class="rk-button rk-button-outline" href="#grund">Læs om emnet</a></div></div>
   </div>
@@ -461,7 +462,14 @@ let voiceList=[];
 const videoPage=$('#video'), stage=$('#video-stage'), sceneView=$('#scene-view'), voiceStatus=$('#voice-status'), voiceSelect=$('#video-voice'), playBtn=$('#video-play');
 if(['0.85','1','1.15','1.3'].includes(String(prefs.rate)))$('#video-rate').value=String(prefs.rate);
 const fmt=i=>String(i+1).padStart(2,'0');
+const recordedKeys = new Set(["01-01", "01-02", "01-03", "01-04"]);
+let recording=null;
+function recordingKey(){return fmt(i)+'-'+fmt(j)}
+function hasRecording(){return recordedKeys.has(recordingKey())}
+
 function refreshVoices(){
+ if(hasRecording()){voiceStatus.textContent='Forudindspillet dansk fortællerstemme er klar.';voiceSelect.hidden=true;document.querySelector('[for=video-voice]').hidden=true;return;}
+ voiceSelect.hidden=false;document.querySelector('[for=video-voice]').hidden=false;
  if(!hasSpeech){voiceStatus.textContent='Din browser understøtter ikke oplæsning. Brug manuskriptet eller de eksterne undervisningsvideoer.';voiceSelect.disabled=true;return}
  voiceList=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith('da'));
  voiceSelect.replaceChildren(el('option','Automatisk'));
@@ -482,7 +490,7 @@ function updateControls(){
  $('#video-time').textContent='Del '+(j+1)+' af '+course[i].scenes.length;
  $('#scene-position').textContent=fmt(j)+' / '+String(course[i].scenes.length).padStart(2,'0');
 }
-function stopAudio(){token++;playing=false;paused=false;say=null;if(hasSpeech)synth.cancel();updateControls()}
+function stopAudio(){token++;playing=false;paused=false;say=null;if(recording){recording.pause();recording.removeAttribute('src');recording.load();recording.remove();recording=null;}if(hasSpeech)synth.cancel();updateControls()}
 function drawItems(scene, cls=''){
  const content=el('div',undefined,'scene-content '+cls);
  if(scene.items.length===1)content.classList.add('single');
@@ -515,7 +523,7 @@ function renderScene(){
    visual.append(el('div','3-reklamen','v-case-title'),el('small','Historisk annonce fra Praxis'),el('small','Åbn originalen i analyse-afsnittet.'),el('small','Her vises kun analysepointerne.'));
    wrap.append(visual,drawItems(scene));wrapper.append(wrap)
  }else{wrapper.append(drawItems(scene,scene.visual==='three'?'scene-three':scene.visual==='quote'?'scene-quote':''))}
- sceneView.append(wrapper);$('#video-caption').textContent=scene.say;updateControls();savePosition();
+ sceneView.append(wrapper);$('#video-caption').textContent=scene.say;updateControls();savePosition();refreshVoices();
 }
 function renderLessons(){
  const container=$('#video-lessons');container.replaceChildren();
@@ -530,6 +538,21 @@ function renderLesson(){
 function selectLesson(index){stopAudio();i=index;j=0;started=false;renderLesson()}
 function finishLesson(){playing=false;paused=false;started=true;say=null;voiceStatus.textContent='Lektionen er færdig. Besvar det korte spørgsmål nedenfor, og markér den som gennemført.';updateControls()}
 function speakCurrent(){
+ if(hasRecording()){
+  const t=++token;
+  if(recording){recording.pause();recording.remove();}
+  if(hasSpeech)synth.cancel();
+  const audio=document.createElement('audio');audio.hidden=true;audio.preload='auto';
+  audio.id='lesson-audio';audio.src='lektion-'+recordingKey().replace('-', '-del-')+'.mp3';
+  audio.playbackRate=Number($('#video-rate').value);
+  recording=audio;document.body.append(audio);playing=true;paused=false;started=true;updateControls();voiceStatus.textContent='Indlæser dansk fortællerstemme…';
+  audio.addEventListener('playing',()=>{if(token===t)voiceStatus.textContent='Afspiller forudindspillet dansk fortællerstemme.'});
+  audio.addEventListener('ended',()=>{if(token!==t||!playing)return;audio.remove();recording=null;if(j+1<course[i].scenes.length){j++;renderScene();speakCurrent()}else finishLesson()});
+  const failed=()=>{if(token!==t)return;stopAudio();voiceStatus.textContent='Lydfilen kunne ikke afspilles. Prøv igen, eller læs manuskriptet.'};
+  audio.addEventListener('error',failed,{once:true});audio.play().catch(failed);
+  return;
+ }
+
  if(!hasSpeech){started=true;updateControls();voiceStatus.textContent='Dansk oplæsning understøttes ikke i denne browser. Du kan bladre i lektionen med knapperne, læse manuskriptet eller se de eksterne videoer.';return}
  const t=++token;synth.cancel();const scene=course[i].scenes[j];say=new SpeechSynthesisUtterance(scene.say);say.lang='da-DK';say.rate=Number($('#video-rate').value);say.pitch=1;const selected=voiceList.find(v=>v.voiceURI===voiceSelect.value)||voiceList.find(v=>v.lang.toLowerCase()==='da-dk')||voiceList[0];if(selected){say.voice=selected;say.lang=selected.lang}
  const utterance=say;say.onend=()=>{if(token!==t||!playing)return;clearTimeout(watchdog);if(j+1<course[i].scenes.length){j++;renderScene();speakCurrent()}else finishLesson()};
@@ -538,20 +561,23 @@ function speakCurrent(){
  playing=true;paused=false;started=true;updateControls();let watchdog=setTimeout(()=>{if(token===t&&playing){stopAudio();voiceStatus.textContent='Oplæsningen startede ikke. Kontrollér din danske stemme, eller åbn manuskriptet / en ekstern undervisningsvideo.'}},6500);
  try{synth.speak(utterance)}catch{clearTimeout(watchdog);stopAudio();voiceStatus.textContent='Kunne ikke starte oplæsning. Brug evt. en anden browser eller det eksterne videomateriale.'}
 }
-function togglePlay(){if(playing){if(hasSpeech){synth.pause();playing=false;paused=true;voiceStatus.textContent='Pause.';updateControls()}return}
+function togglePlay(){
+ if(recording){if(playing){recording.pause();playing=false;paused=true;voiceStatus.textContent='Pause.';updateControls();return}
+ if(paused){playing=true;paused=false;updateControls();recording.play().catch(()=>{stopAudio();voiceStatus.textContent='Kunne ikke fortsætte lydfilen.'});return}}
+ if(playing){if(hasSpeech){synth.pause();playing=false;paused=true;voiceStatus.textContent='Pause.';updateControls()}return}
  if(paused&&hasSpeech&&say){playing=true;paused=false;synth.resume();updateControls();voiceStatus.textContent='Oplæsning i gang.';return}speakCurrent()}
 function restartAudio(){stopAudio();speakCurrent()}
 function seek(index){const wasPlaying=playing;stopAudio();j=Math.max(0,Math.min(index,course[i].scenes.length-1));started=true;renderScene();if(wasPlaying)speakCurrent()}
 $('#video-overlay').addEventListener('click',togglePlay);playBtn.addEventListener('click',togglePlay);$('#video-prev').addEventListener('click',()=>seek(j-1));$('#video-next').addEventListener('click',()=>seek(j+1));$('#video-scrub').addEventListener('input',e=>seek(Number(e.target.value)));
 $('#video-restart').addEventListener('click',()=>{const wasPlaying=playing;stopAudio();j=0;started=true;renderScene();if(wasPlaying)speakCurrent()});
-$('#video-rate').addEventListener('change',e=>{prefs.rate=e.target.value;save();if(playing||paused)restartAudio()});
+$('#video-rate').addEventListener('change',e=>{prefs.rate=e.target.value;save();if(recording){recording.playbackRate=Number(e.target.value)}else if(playing||paused)restartAudio()});
 $('#video-cc').setAttribute('aria-pressed',String(!!prefs.cc));$('#video-caption').hidden=!prefs.cc;
 $('#video-cc').addEventListener('click',()=>{prefs.cc=!prefs.cc;$('#video-caption').hidden=!prefs.cc;$('#video-cc').setAttribute('aria-pressed',String(prefs.cc));save()});
 $('#video-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{voiceStatus.textContent='Fuld skærm understøttes ikke i denne browser.'}});
 stage.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===stage){e.preventDefault();togglePlay()}});
 $('#video-done').addEventListener('click',()=>{const idx=prefs.done.indexOf(i);if(idx>=0)prefs.done.splice(idx,1);else prefs.done.push(i);save();renderLessons()});
 window.addEventListener('hashchange',()=>{if(location.hash!=='#video'&&(playing||paused)){stopAudio();voiceStatus.textContent='Oplæsningen er stoppet, fordi du forlod videokurset.'}});
-window.addEventListener('pagehide',()=>{if(hasSpeech)synth.cancel()});
+window.addEventListener('pagehide',()=>{if(recording)recording.pause();if(hasSpeech)synth.cancel()});
 const extRoot=$('#external-videos');
 for(const v of external){const card=el('article',undefined,'external-card');const meta=el('div',v.source,'external-source'),title=el('h3',v.title),desc=el('p',v.desc),player=el('div',undefined,'ext-player'),actions=el('div',undefined,'ext-actions'),open=el('button','Afspil video','rk-button'),link=el('a','Åbn hos kilden','rk-button rk-button-outline');open.type='button';link.href=v.url;link.target='_blank';link.rel='noopener noreferrer';
   open.addEventListener('click',()=>{if(player.classList.contains('loaded')){player.replaceChildren();player.classList.remove('loaded');open.textContent='Afspil video';return}
