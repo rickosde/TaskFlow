@@ -126,6 +126,11 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
 @media(max-width:1120px){.video-course{grid-template-columns:1fr}.video-lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.video-stage{aspect-ratio:16/9}.scene-view h2{font-size:clamp(22px,4vw,38px)}.scene-item p{font-size:clamp(12px,1.9vw,18px)}.scene-item strong{font-size:clamp(15px,2.3vw,22px)}.scene-split .video-ad{max-height:250px;justify-self:center;width:100%}}
 @media(max-width:550px){.video-summary{align-items:flex-start;flex-direction:column}.video-stage{aspect-ratio:auto;min-height:300px;padding:12px}.scene-view h2{font-size:23px}.scene-item p{font-size:12px}.scene-item strong{font-size:14px}.scene-content.scene-three{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-split{gap:7px}.scene-split .scene-item{padding:6px}.v-ad-visual{min-height:50px}.video-ad{aspect-ratio:auto}.video-lessons{grid-template-columns:1fr}.v-spacer{display:none}.video-actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){.scene-view,.scene-item{animation:none!important}}
+/* Reserve room for complete visual examples, including the logo, at every width. */
+.video-stage{aspect-ratio:auto;min-height:375px}
+.scene-view,.scene-split{min-height:min-content}
+.video-stage:fullscreen{overflow:auto}
+@media(max-width:550px){.video-stage{min-height:320px}}
 @media print{#video{display:none!important}}
 
 </style>
