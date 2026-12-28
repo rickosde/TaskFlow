@@ -161,8 +161,8 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
 <section id="video" data-page>
 <div class="breadcrumb">Dansk / Videokursus</div>
 <h1>Lær med video og lyd.</h1>
-<p class="lead">Se de otte visuelle lektioner i rækkefølge. De gennemgår hele pensum på siden med dansk tale, illustrationer og små spørgsmål bagefter. Du kan pause, gentage og ændre tempoet.</p>
-<div class="video-summary"><div class="rk-progress"><div><label for="video-progress">Gennemførte videolektioner</label><span id="video-progress-label">0 / 8</span></div><progress id="video-progress" max="8" value="0">0 / 8</progress></div><span class="muted small">Ca. 15 minutters oplæsning i normalt tempo</span></div>
+<p class="lead">Se de otte visuelle lektioner i rækkefølge. De gennemgår hele pensum på siden med forudindspillet dansk tale, illustrationer og små spørgsmål bagefter. Du kan pause, gentage og ændre tempoet.</p>
+<div class="video-summary"><div class="rk-progress"><div><label for="video-progress">Gennemførte videolektioner</label><span id="video-progress-label">0 / 8</span></div><progress id="video-progress" max="8" value="0">0 / 8</progress></div><span class="muted small">Ca. 15 minutters dansk tale i normalt tempo</span></div>
 <div class="video-course">
   <div class="video-main">
     <div class="video-meta"><span id="video-tag" class="rk-badge rk-badge-success">Grundlaget</span><span id="video-position">Lektion 1 / 8</span></div>
@@ -185,7 +185,7 @@ dialog{background:var(--surface);border:1px solid var(--border);color:var(--text
         <button id="video-fullscreen" class="rk-button rk-button-outline" type="button" aria-label="Fuld skærm">⛶</button>
       </div>
     </div>
-    <div class="video-settings"><p id="voice-status" role="status">Forudindspillet dansk fortællerstemme på 4 dele. Eventuelle resterende dele bruger enhedens oplæsning.</p><label for="video-voice">Dansk stemme</label><select id="video-voice" aria-describedby="voice-status"><option value="">Automatisk</option></select></div>
+    <div class="video-settings"><p id="voice-status" role="status">Forudindspillet dansk fortællerstemme på 42 dele. Eventuelle resterende dele bruger enhedens oplæsning.</p><label for="video-voice">Dansk stemme</label><select id="video-voice" aria-describedby="voice-status"><option value="">Automatisk</option></select></div>
     <details class="video-transcript"><summary>Læs eller kopiér hele lektionens manuskript</summary><div id="video-transcript"></div></details>
     <div class="practice video-exercise"><h3>Kan du huske det?</h3><p id="video-quiz-q"></p><details id="video-quiz-details"><summary>Vis svar</summary><p id="video-quiz-a"></p></details><div class="rk-button-row"><button id="video-done" class="rk-button" type="button">Markér lektion som gennemført</button><a id="video-read" class="rk-button rk-button-outline" href="#grund">Læs om emnet</a></div></div>
   </div>
@@ -462,7 +462,7 @@ let voiceList=[];
 const videoPage=$('#video'), stage=$('#video-stage'), sceneView=$('#scene-view'), voiceStatus=$('#voice-status'), voiceSelect=$('#video-voice'), playBtn=$('#video-play');
 if(['0.85','1','1.15','1.3'].includes(String(prefs.rate)))$('#video-rate').value=String(prefs.rate);
 const fmt=i=>String(i+1).padStart(2,'0');
-const recordedKeys = new Set(["01-01", "01-02", "01-03", "01-04"]);
+const recordedKeys = new Set(["01-01", "01-02", "01-03", "01-04", "02-01", "02-02", "02-03", "02-04", "02-05", "02-06", "03-01", "03-02", "03-03", "03-04", "03-05", "04-01", "04-02", "04-03", "04-04", "04-05", "05-01", "05-02", "05-03", "05-04", "05-05", "06-01", "06-02", "06-03", "06-04", "06-05", "06-06", "07-01", "07-02", "07-03", "07-04", "07-05", "08-01", "08-02", "08-03", "08-04", "08-05", "08-06"]);
 let recording=null;
 function recordingKey(){return fmt(i)+'-'+fmt(j)}
 function hasRecording(){return recordedKeys.has(recordingKey())}
